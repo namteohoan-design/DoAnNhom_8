@@ -1,0 +1,350 @@
+@{
+    ViewData["Title"] = "Siêu Sale Mùa Hè";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .holiday-header {
+        background: linear-gradient(135deg, #da251d 0%, #ffcd00 100%);
+        color: white;
+        padding: 100px 0 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .holiday-header::before {
+        content: '🇻🇳';
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        top: -50px;
+        left: -50px;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .holiday-header::after {
+        content: '⭐';
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        bottom: -50px;
+        right: -50px;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+    
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .holiday-header h1 {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .holiday-header p {
+        font-size: 22px;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .holiday-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        padding: 12px 30px;
+        border-radius: 50px;
+        margin-top: 20px;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 2px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .holiday-section {
+        padding: 80px 0;
+    }
+    
+    .holiday-offer-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 3px solid transparent;
+    }
+    
+    .holiday-offer-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        border-color: #da251d;
+    }
+    
+    .holiday-offer-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #da251d, #ffcd00);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 25px;
+        color: white;
+    }
+    
+    .holiday-offer-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    
+    .holiday-offer-desc {
+        color: #6c757d;
+        line-height: 1.8;
+        text-align: center;
+        font-size: 16px;
+    }
+    
+    .holiday-countdown-section {
+        background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+    
+    .holiday-countdown-title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 50px;
+    }
+    
+    .countdown-box {
+        display: inline-block;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px 40px;
+        margin: 0 10px;
+        min-width: 120px;
+    }
+    
+    .countdown-number {
+        font-size: 48px;
+        font-weight: 800;
+        display: block;
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+    
+    .countdown-label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.8;
+    }
+    
+    .holiday-products-section {
+        background: #f8f9fa;
+        padding: 80px 0;
+    }
+    
+    .section-title {
+        font-size: 36px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 50px;
+        color: #2c3e50;
+    }
+    
+    .holiday-cta {
+        background: linear-gradient(135deg, #da251d 0%, #ffcd00 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+    
+    .holiday-cta h2 {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+    
+    .holiday-cta p {
+        font-size: 20px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+    }
+    
+    .holiday-cta-btn {
+        background: white;
+        color: #da251d;
+        padding: 18px 50px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .holiday-cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        color: #da251d;
+    }
+</style>
+
+<div class="holiday-header">
+    <div class="container">
+        <h1>☀️ CHÀO ĐÓN SIÊU SALE MÙA HÈ ☀️</h1>
+        <p>Bùng Nổ Năng Lượng - Đón Hè Rực Rỡ</p>
+        <div class="holiday-badge">KHUYẾN MÃI LỚN - SĂN DEAL CỰC HOT</div>
+    </div>
+</div>
+
+<!-- Ưu Đãi Đặc Biệt -->
+<section class="holiday-section">
+    <div class="container">
+        <h2 class="section-title">Ưu Đãi Đặc Biệt Dịp Hè Này</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">💰</div>
+                    <h3 class="holiday-offer-title">Giảm Giá Lên Đến 40%</h3>
+                    <p class="holiday-offer-desc">Đón hè cực bốc, giảm ngay 40% cho các dòng bóng đá, giày đá bóng, áo đấu và phụ kiện chuyên nghiệp.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">🚚</div>
+                    <h3 class="holiday-offer-title">Siêu Tốc Trong 2H</h3>
+                    <p class="holiday-offer-desc">Giao hàng thần tốc trong nội thành chỉ 2 giờ. Miễn phí vận chuyển toàn quốc dịp lễ.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">🎁</div>
+                    <h3 class="holiday-offer-title">Quà Tặng Tri Ân</h3>
+                    <p class="holiday-offer-desc">Mua bóng đá nhận ngay bộ bóng đá cao cấp hoặc Voucher mua sắm trị giá 2.000.000đ.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">🛡️</div>
+                    <h3 class="holiday-offer-title">Double Bảo Hành</h3>
+                    <p class="holiday-offer-desc">Tặng thêm 1 năm bảo hành cho tất cả khách hàng mua sắm trong đợt sale mùa hè.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">🎈</div>
+                    <h3 class="holiday-offer-title">Voucher Đặc Biệt</h3>
+                    <p class="holiday-offer-desc">Giảm thêm 500k cho khách hàng check-in tại cửa hàng hoặc chia sẻ bài viết khuyến mãi.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="holiday-offer-card">
+                    <div class="holiday-offer-icon">⚡</div>
+                    <h3 class="holiday-offer-title">Trả Góp Siêu Ưu Đãi</h3>
+                    <p class="holiday-offer-desc">Trả góp 0% lãi suất, xét duyệt nhanh chóng trong 5 phút. Chỉ cần CCCD.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Đếm Ngược -->
+<section class="holiday-countdown-section">
+    <div class="container">
+        <h2 class="holiday-countdown-title">Đếm Ngược Kết Thúc Siêu Sale Mùa Hè</h2>
+        <div id="holiday-countdown-display">
+            <div class="countdown-box">
+                <span class="countdown-number" id="holiday-days">0</span>
+                <span class="countdown-label">Ngày</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="holiday-hours">0</span>
+                <span class="countdown-label">Giờ</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="holiday-minutes">0</span>
+                <span class="countdown-label">Phút</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="holiday-seconds">0</span>
+                <span class="countdown-label">Giây</span>
+            </div>
+        </div>
+        <p style="margin-top: 40px; font-size: 18px; opacity: 0.9;">
+            <i class="fa fa-sun-o"></i> Tận hưởng mùa hè với trải nghiệm giải trí đỉnh cao!
+        </p>
+    </div>
+</section>
+
+<!-- Sản Phẩm Nổi Bật -->
+<section class="holiday-products-section">
+    <div class="container">
+        <h2 class="section-title">Bóng Đá "Hot" Nhất Dịp Lễ</h2>
+        <div class="row">
+            <div class="col-md-12 text-center mb-5">
+                <p style="font-size: 18px; color: #6c757d;">
+                    Cùng gia đình và bạn bè cùng chơi bóng đá, trải nghiệm niềm vui thể thao trong kỳ nghỉ lễ dài ngày.
+                </p>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg mt-3" style="background: linear-gradient(135deg, #da251d, #ffcd00); border: none; padding: 15px 40px; border-radius: 50px; font-weight: 600; color: white;">
+                    Khám Phá Ngay <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="holiday-cta">
+    <div class="container">
+        <h2>Sắm Đồ Bóng Đá Xịn - Vui Hè Hết Mình!</h2>
+        <p>Số lượng ưu đãi có hạn. Hãy nhanh tay sở hữu sản phẩm bóng đá mơ ước ngay hôm nay!</p>
+        <a asp-controller="Product" asp-action="Index" class="holiday-cta-btn">
+            SĂN DEAL MÙA HÈ <i class="fa fa-shopping-cart"></i>
+        </a>
+    </div>
+</section>
+
+<script>
+    // Countdown đến 31/08/2026 (31/08/2026 23:59:59)
+    function updateHolidayCountdownPage() {
+        const holidayDate = new Date('2026-08-31T23:59:59+07:00');
+        const now = new Date();
+        const difference = holidayDate - now;
+
+        if (difference > 0) {
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('holiday-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('holiday-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('holiday-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('holiday-seconds').textContent = seconds.toString().padStart(2, '0');
+        } else {
+            document.getElementById('holiday-days').textContent = '00';
+            document.getElementById('holiday-hours').textContent = '00';
+            document.getElementById('holiday-minutes').textContent = '00';
+            document.getElementById('holiday-seconds').textContent = '00';
+        }
+    }
+
+    updateHolidayCountdownPage();
+    setInterval(updateHolidayCountdownPage, 1000);
+</script>

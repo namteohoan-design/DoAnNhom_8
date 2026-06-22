@@ -1,0 +1,37 @@
+@page
+@model LoginWithRecoveryCodeModel
+@{
+    ViewData["Title"] = "Xác minh mã khôi phục dự phòng (2FA)";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 p-4 bg-white">
+                <div class="text-center mb-4">
+                    <div class="d-inline-block bg-warning bg-opacity-10 text-warning p-3 rounded-circle mb-3" style="width: 70px; height: 70px; background-color: #fff9e6;">
+                        <i class="fa fa-key fa-2x" style="color: #ffc107; line-height: 40px;"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">@ViewData["Title"]</h3>
+                    <p class="text-muted" style="font-size: 14px;">Bạn đang thực hiện đăng nhập bằng mã khôi phục dự phòng. Thiết bị này sẽ không được tự động nhớ cho đến khi bạn đăng nhập lại bằng ứng dụng Authenticator hoặc tắt 2FA.</p>
+                </div>
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.RecoveryCode" class="form-control border-2 shadow-sm" autocomplete="off" placeholder="Nhập mã khôi phục" style="border-radius: 8px;" required />
+                        <label asp-for="Input.RecoveryCode" class="form-label">Mã khôi phục (ví dụ: XXXXX-XXXXX-...)</label>
+                        <span asp-validation-for="Input.RecoveryCode" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning btn-lg w-100 border-0 mb-3 text-white" style="background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%); border-radius: 8px; font-weight: 600;">Xác minh và Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

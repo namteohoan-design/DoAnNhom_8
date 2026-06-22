@@ -1,0 +1,43 @@
+@page
+@model ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = "Mã khôi phục tài khoản (2FA)";
+    ViewData["ActivePage"] = "TwoFactorAuthentication";
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3 class="mb-4" style="color: #2c3e50; font-weight: 700;">@ViewData["Title"]</h3>
+<div class="card shadow-sm border-0 rounded-3 p-4 bg-white">
+    <div class="alert alert-warning" role="alert" style="border-radius: 8px;">
+        <p class="mb-2">
+            <i class="fa fa-exclamation-triangle"></i>
+            <strong>Hãy lưu trữ các mã này ở một nơi an toàn.</strong>
+        </p>
+        <p class="mb-0">
+            Nếu bạn làm mất thiết bị (điện thoại) và không giữ lại các mã khôi phục này, bạn sẽ bị mất quyền truy cập vào tài khoản của mình vĩnh viễn.
+        </p>
+    </div>
+    
+    <div class="mt-4 p-3 bg-light rounded text-center border" style="box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);">
+        <h5 class="text-secondary fw-semibold mb-3">Danh sách mã khôi phục dự phòng</h5>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="row">
+                    @for (var row = 0; row < Model.RecoveryCodes.Length; row += 2)
+                    {
+                        <div class="col-6 mb-2">
+                            <code class="d-block bg-dark text-white p-2 rounded fw-bold" style="font-size: 15px; font-family: monospace; letter-spacing: 1px;">@Model.RecoveryCodes[row]</code>
+                        </div>
+                        <div class="col-6 mb-2">
+                            <code class="d-block bg-dark text-white p-2 rounded fw-bold" style="font-size: 15px; font-family: monospace; letter-spacing: 1px;">@Model.RecoveryCodes[row + 1]</code>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-primary btn-lg border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; font-weight: 600;">Quay lại quản lý 2FA</a>
+    </div>
+</div>

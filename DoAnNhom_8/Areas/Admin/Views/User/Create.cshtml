@@ -1,0 +1,76 @@
+@model DoAnNhom_8.Areas.Admin.Controllers.UserCreateViewModel
+@{
+    ViewData["Title"] = "Tạo Người Dùng Mới";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fa fa-user-plus"></i> Tạo Người Dùng Mới</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Fullname" class="form-label">Họ và Tên <span class="text-danger">*</span></label>
+                            <input asp-for="Fullname" class="form-control" placeholder="Nhập họ và tên" />
+                            <span asp-validation-for="Fullname" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label">Tên Đăng Nhập <span class="text-danger">*</span></label>
+                            <input asp-for="UserName" class="form-control" placeholder="Nhập tên đăng nhập" />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input asp-for="Email" class="form-control" type="email" placeholder="Nhập email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label">Mật Khẩu <span class="text-danger">*</span></label>
+                            <input asp-for="Password" class="form-control" type="password" placeholder="Tối thiểu 6 ký tự" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label">Xác Nhận Mật Khẩu <span class="text-danger">*</span></label>
+                            <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Nhập lại mật khẩu" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRole" class="form-label">Vai Trò</label>
+                            <select asp-for="SelectedRole" asp-items="Model.Roles" class="form-select">
+                                <option value="">-- Chọn Vai Trò (Mặc định: Customer) --</option>
+                            </select>
+                            <small class="form-text text-muted">Để trống sẽ tự động gán role Customer</small>
+                            <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save"></i> Tạo Người Dùng
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Quay Lại
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

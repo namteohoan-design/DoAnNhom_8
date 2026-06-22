@@ -1,0 +1,177 @@
+@page
+@model ExternalLoginModel
+@{
+    ViewData["Title"] = "Liên kết tài khoản";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif !important;
+        background: linear-gradient(135deg, #f6f9fc 0%, #eef1f6 100%);
+        min-height: 100vh;
+    }
+
+    .assoc-container {
+        padding: 80px 0 60px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .assoc-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .card-header-premium {
+        background: transparent;
+        border-bottom: 1px solid #f3f4f6;
+        padding: 30px 30px 15px 30px;
+        text-align: center;
+    }
+
+    .card-header-premium h2 {
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 8px;
+        font-size: 24px;
+    }
+
+    .card-header-premium p {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .card-body-premium {
+        padding: 25px 35px 35px 35px;
+    }
+
+    .form-input-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .form-input-group label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 14px;
+        display: block;
+    }
+
+    .form-control-premium {
+        width: 100%;
+        padding: 12px 15px 12px 42px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        font-size: 15px;
+        color: #111827;
+        transition: all 0.2s;
+    }
+
+    .form-input-group i {
+        position: absolute;
+        left: 15px;
+        top: 38px;
+        color: #9ca3af;
+        font-size: 16px;
+        transition: color 0.2s;
+    }
+
+    .form-control-premium:focus {
+        border-color: #3b82f6;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        outline: none;
+    }
+
+    .form-control-premium:focus + i {
+        color: #3b82f6;
+    }
+
+    .btn-premium-primary {
+        background-color: #111827;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        width: 100%;
+        font-weight: 600;
+        font-size: 16px;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-premium-primary:hover {
+        background-color: #374151;
+    }
+
+    .btn-premium-primary:active {
+        transform: scale(0.98);
+    }
+
+    .footer-links {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 14px;
+        color: #6b7280;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 20px;
+    }
+
+    .footer-links a {
+        color: #111827;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+        color: #374151;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container assoc-container">
+    <div class="col-md-11 col-lg-5">
+        <div class="card assoc-card">
+            <div class="card-header-premium">
+                <h2>Liên Kết Tài Khoản</h2>
+                <p>
+                    Bạn đã xác thực thành công bằng <strong style="color: #3b82f6;">@Model.ProviderDisplayName</strong>.<br/>
+                    Vui lòng xác nhận email để hoàn tất đăng ký tài khoản SportZone.
+                </p>
+            </div>
+            
+            <div class="card-body-premium">
+                <form asp-page-handler="Confirmation" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" style="font-size: 14px;"></div>
+                    
+                    <div class="form-input-group">
+                        <label asp-for="Input.Email">Địa chỉ Email</label>
+                        <input asp-for="Input.Email" class="form-control-premium" autocomplete="email" placeholder="VD: email@example.com" required />
+                        <i class="fa-solid fa-envelope"></i>
+                        <span asp-validation-for="Input.Email" class="text-danger" style="font-size: 13px;"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-premium-primary">Hoàn Tất Đăng Ký</button>
+                </form>
+
+                <div class="footer-links">
+                    <a asp-page="./Login"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

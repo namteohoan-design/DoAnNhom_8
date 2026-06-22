@@ -1,0 +1,493 @@
+
+@model X.PagedList.IPagedList<DoAnNhom_8.Models.ProductModel>
+@using X.PagedList.Mvc.Core
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentSort = ViewData["CurrentSort"]?.ToString() ?? "newest";
+    var productType = ViewData["ProductType"]?.ToString();
+
+    // Xác định route sạch dựa trên productType
+    string routeUrl = "/san-pham";
+    if (productType == "moi")
+    {
+        routeUrl = "/hang-moi-bong-da";
+    }
+    else if (productType == "cu")
+    {
+        routeUrl = "/thanh-ly-bong-da";
+    }
+
+    // Helper tạo URL lọc sản phẩm (danh mục, thương hiệu) giữ nguyên sortBy
+    string GetFilterUrl(string catId, string brandId)
+    {
+        var url = $"{routeUrl}?sortBy={currentSort}";
+        if (!string.IsNullOrEmpty(catId))
+        {
+            url += $"&categoryId={catId}";
+        }
+        if (!string.IsNullOrEmpty(brandId))
+        {
+            url += $"&brandId={brandId}";
+        }
+        return url;
+    }
+
+    // Helper tạo URL phân trang giữ nguyên sortBy và các bộ lọc
+    string GetPageUrl(int pageNum)
+    {
+        var url = $"{routeUrl}?page={pageNum}&sortBy={currentSort}";
+        var catId = Context.Request.Query["categoryId"].ToString();
+        var brandId = Context.Request.Query["brandId"].ToString();
+        if (!string.IsNullOrEmpty(catId))
+        {
+            url += $"&categoryId={catId}";
+        }
+        if (!string.IsNullOrEmpty(brandId))
+        {
+            url += $"&brandId={brandId}";
+        }
+        return url;
+    }
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+<link rel="stylesheet" href="~/Product/css/open-iconic-bootstrap.min.css">
+<link rel="stylesheet" href="~/Product/css/animate.css">
+
+<link rel="stylesheet" href="~/Product/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Product/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="~/Product/css/magnific-popup.css">
+
+<link rel="stylesheet" href="~/Product/css/aos.css">
+
+<link rel="stylesheet" href="~/Product/css/ionicons.min.css">
+
+<link rel="stylesheet" href="~/Product/css/jquery.timepicker.css">
+
+
+<link rel="stylesheet" href="~/Product/css/flaticon.css">
+<link rel="stylesheet" href="~/Product/css/icomoon.css">
+<link rel="stylesheet" href="~/Product/css/style.css">
+
+<style>
+    .category-bar-wrapper {
+        background: #fff;
+        padding: 15px 20px;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+    .category-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 24px;
+        border-radius: 30px;
+        background: #f8f9fa;
+        color: #495057;
+        font-weight: 500;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    .category-pill:hover {
+        background: #fff;
+        color: #ff6b6b;
+        border-color: #ff6b6b;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(255, 107, 107, 0.15);
+    }
+    .category-pill.active {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 4px 15px rgba(238, 90, 111, 0.3);
+    }
+</style>
+
+<div style="height: 100px;"></div>
+<div class="container-fluid bg-light py-4 mb-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" style="text-decoration: none; color: #667eea;">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@(ViewData["PageTitle"] ?? "Tất cả sản phẩm")</li>
+            </ol>
+        </nav>
+<div class="container mb-3">
+    <div class="category-bar-wrapper mt-4 mb-2">
+        <h6 class="mb-3 text-uppercase text-muted" style="font-size: 13px; font-weight: 700; letter-spacing: 1px;"><i class="fa fa-list me-2"></i>Danh Mục</h6>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="category-pill @(string.IsNullOrEmpty(Context.Request.Query["categoryId"]) ? "active" : "")" href="@GetFilterUrl(null, Context.Request.Query["brandId"].ToString())">
+                <i class="fa fa-th-large me-2"></i>Tất cả danh mục
+            </a>
+            @foreach (var cat in (SelectList)ViewBag.Categories)
+            {
+                var isActive = Context.Request.Query["categoryId"] == cat.Value;
+                <a class="category-pill @(isActive ? "active" : "")" href="@GetFilterUrl(cat.Value, Context.Request.Query["brandId"].ToString())">
+                    @cat.Text
+                </a>
+            }
+        </div>
+        
+        <hr class="my-4" style="border-top: 1px dashed #ddd; opacity: 1;"/>
+        
+        <h6 class="mb-3 text-uppercase text-muted" style="font-size: 13px; font-weight: 700; letter-spacing: 1px;"><i class="fa fa-tag me-2"></i>Thương Hiệu</h6>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="category-pill @(string.IsNullOrEmpty(Context.Request.Query["brandId"]) ? "active" : "")" href="@GetFilterUrl(Context.Request.Query["categoryId"].ToString(), null)">
+                <i class="fa fa-th-large me-2"></i>Tất cả thương hiệu
+            </a>
+            @if (ViewBag.Brands != null)
+            {
+                @foreach (var brand in (SelectList)ViewBag.Brands)
+                {
+                    var isActive = Context.Request.Query["brandId"] == brand.Value;
+                    <a class="category-pill @(isActive ? "active" : "")" href="@GetFilterUrl(Context.Request.Query["categoryId"].ToString(), brand.Value)">
+                        @brand.Text
+                    </a>
+                }
+            }
+        </div>
+    </div>
+</div>
+        <h1 class="mt-3 mb-0" style="color: #2c3e50; font-weight: 700; font-size: 32px;">@(ViewData["PageTitle"] ?? "Tất cả sản phẩm")</h1>
+        <p class="text-muted">@(ViewData["PageDescription"] ?? "Khám phá bộ sưu tập đồ bóng đá chính hãng")</p>
+    </div>
+</div>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        @* Biến currentSort và productType đã được khai báo ở đầu trang *@
+        @if (Model != null && Model.Any())
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="mb-0 text-muted">Hiển thị <strong>@Model.Count</strong> sản phẩm trên trang @Model.PageNumber / @Model.PageCount</p>
+                        <div class="d-flex gap-2">
+                            <label for="sortSelect" class="me-2 align-self-center" style="color: #2c3e50; font-weight: 600; font-size: 14px;">Sắp xếp:</label>
+                            <select id="sortSelect" class="form-select form-select-sm" style="width: auto; min-width: 180px;">
+                                @if (currentSort == "newest")
+                                {
+                                    <option value="newest" selected>Mới nhất</option>
+                                }
+                                else
+                                {
+                                    <option value="newest">Mới nhất</option>
+                                }
+                                @if (currentSort == "price-asc")
+                                {
+                                    <option value="price-asc" selected>Giá: Thấp → Cao</option>
+                                }
+                                else
+                                {
+                                    <option value="price-asc">Giá: Thấp → Cao</option>
+                                }
+                                @if (currentSort == "price-desc")
+                                {
+                                    <option value="price-desc" selected>Giá: Cao → Thấp</option>
+                                }
+                                else
+                                {
+                                    <option value="price-desc">Giá: Cao → Thấp</option>
+                                }
+                                @if (currentSort == "name-asc")
+                                {
+                                    <option value="name-asc" selected>Tên: A → Z</option>
+                                }
+                                else
+                                {
+                                    <option value="name-asc">Tên: A → Z</option>
+                                }
+                                @if (currentSort == "name-desc")
+                                {
+                                    <option value="name-desc" selected>Tên: Z → A</option>
+                                }
+                                else
+                                {
+                                    <option value="name-desc">Tên: Z → A</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+                            <div class="product-card h-100" style="border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: white; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <div class="product-image position-relative" style="overflow: hidden; height: 250px; background: #f8f9fa;">
+                                    @if (item.OldPrice > 0)
+                                    {
+                                        var discountPercent = (int)(((item.OldPrice - item.Price) / item.OldPrice) * 100);
+                                        <span class="badge-sale" style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; padding: 8px 14px; border-radius: 25px; font-weight: bold; font-size: 13px; z-index: 10; box-shadow: 0 4px 12px rgba(255,107,107,0.4);">
+                                            -@discountPercent%
+                                        </span>
+                                    }
+                                    <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug">
+                                        <img src="~/media/products/@item.Image" alt="@item.Name" class="img-fluid w-100 h-100" style="object-fit: cover; transition: transform 0.4s;" />
+                                    </a>
+                                </div>
+                                <div class="product-info p-3" style="display: flex; flex-direction: column; height: calc(100% - 250px);">
+                                    <div class="text-muted mb-1" style="font-size: 13px;">
+                                        @if (item.Category != null) { <span>@item.Category.Name</span> }
+                                        @if (item.Category != null && item.Brand != null) { <span> &bull; </span> }
+                                        @if (item.Brand != null) { <span>@item.Brand.Name</span> }
+                                    </div>
+                                    <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" style="text-decoration: none; color: inherit;">
+                                        <h4 class="mb-2" style="font-size: 16px; font-weight: 600; color: #2c3e50; min-height: 48px; line-height: 1.4;">@item.Name</h4>
+                                    </a>
+                                    <div class="price-section mb-2" style="flex-grow: 1;">
+                                        @if (item.OldPrice > 0)
+                                        {
+                                            <div class="old-price mb-1" style="font-size: 14px; color: #999; text-decoration: line-through;">
+                                                @item.OldPrice.ToString("N0") đ
+                                            </div>
+                                        }
+                                        <div class="current-price" style="font-size: 22px; font-weight: bold; color: #e74c3c;">
+                                            @item.Price.ToString("N0") đ
+                                        </div>
+                                    </div>
+                                    <div class="stock-info mb-3">
+                                        @if (item.Quantity > 0)
+                                        {
+                                            <span style="font-size: 13px; color: #27ae60; font-weight: 500;">
+                                                <i class="fa fa-check-circle"></i> Còn hàng
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span style="font-size: 13px; color: #e74c3c; font-weight: 500;">
+                                                <i class="fa fa-times-circle"></i> Hết hàng
+                                            </span>
+                                        }
+                                    </div>
+                                    <div class="product-actions d-flex gap-2 mt-auto">
+                                        <a href="javascript:void(0);" class="add-to-cart btn flex-fill" data-product-id="@item.Id" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; padding: 10px; text-decoration: none; font-weight: 500; text-align: center; transition: all 0.3s;">
+                                            <i class="fa fa-shopping-cart"></i> Thêm vào giỏ
+                                        </a>
+                                        <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" class="btn flex-fill" style="background: #34495e; color: white; border: none; border-radius: 8px; padding: 10px; text-decoration: none; font-weight: 500; text-align: center; transition: all 0.3s;">
+                                            Chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center">
+                                
+                                @if (Model.HasPreviousPage)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="@GetPageUrl(Model.PageNumber - 1)" style="color: #667eea;">Trước</a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Trước</span>
+                                    </li>
+                                }
+                          
+                                @for (int i = 1; i <= Model.PageCount; i++)
+                                {
+                                    <li class="page-item @(Model.PageNumber == i ? "active" : "")">
+                                        <a class="page-link" href="@GetPageUrl(i)" style="@(Model.PageNumber == i ? "background: #667eea; border-color: #667eea; color: white;" : "color: #667eea;")">@i</a>
+                                    </li>
+                                }
+
+                                @if (Model.HasNextPage)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="@GetPageUrl(Model.PageNumber + 1)" style="color: #667eea;">Sau</a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Sau</span>
+                                    </li>
+                                }
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-12 text-center py-5">
+                        <div class="empty-state">
+                            <i class="fa fa-tv" style="font-size: 80px; color: #ddd; margin-bottom: 20px;"></i>
+                            <h3 class="mb-3" style="color: #2c3e50;">Chưa có sản phẩm nào</h3>
+                            <p class="text-muted mb-4">Hiện tại chưa có sản phẩm nào trong danh mục này.</p>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                                <i class="fa fa-home"></i> Về trang chủ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+<partial name="_FooterPartial" />
+<partial name="_FooterBottomPartial" />
+
+
+
+<script src="~/Product/js/jquery.min.js"></script>
+<script src="~/Product/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="~/Product/js/popper.min.js"></script>
+<script src="~/Product/js/bootstrap.min.js"></script>
+<script src="~/Product/js/jquery.easing.1.3.js"></script>
+<script src="~/Product/js/jquery.waypoints.min.js"></script>
+<script src="~/Product/js/jquery.stellar.min.js"></script>
+<script src="~/Product/js/owl.carousel.min.js"></script>
+<script src="~/Product/js/jquery.magnific-popup.min.js"></script>
+<script src="~/Product/js/aos.js"></script>
+<script src="~/Product/js/jquery.animateNumber.min.js"></script>
+<script src="~/Product/js/scrollax.min.js"></script>
+<script src="~/Product/js/main.js"></script>
+<script>
+    // Function để thay đổi sắp xếp - Định nghĩa trước khi sử dụng
+    @{
+        var productTypeValue = ViewData["ProductType"]?.ToString() ?? "";
+    }
+    function changeSort(sortBy) {
+        var productType = '@productTypeValue';
+        var categoryId = '@Context.Request.Query["categoryId"]';
+        var brandId = '@Context.Request.Query["brandId"]';
+        var url = '';
+        
+        // Xác định route dựa trên type
+        if (productType === 'moi') {
+            url = '/hang-moi-bong-da';
+        } else if (productType === 'cu') {
+            url = '/thanh-ly-bong-da';
+        } else {
+            url = '/san-pham';
+        }
+        
+        url += '?sortBy=' + encodeURIComponent(sortBy);
+        if (categoryId) {
+            url += '&categoryId=' + encodeURIComponent(categoryId);
+        }
+        if (brandId) {
+            url += '&brandId=' + encodeURIComponent(brandId);
+        }
+        
+        // Redirect với parameter
+        window.location.href = url;
+    }
+
+    $(document).ready(function () {
+        // Event listener cho dropdown sắp xếp
+        $('#sortSelect').on('change', function() {
+            var sortBy = $(this).val();
+            if (sortBy) {
+                changeSort(sortBy);
+            }
+        });
+        
+        $('.add-to-cart').click(function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var productId = $(this).data('product-id');
+            var $btn = $(this);
+
+            // Gửi yêu cầu AJAX để kiểm tra số lượng hàng của sản phẩm
+            $.ajax({
+                url: '/Product/CheckQuantity?id=' + productId,
+                type: 'GET',
+                success: function (response) {
+                    if (response.success) {
+                        // Nếu còn hàng, thêm vào giỏ hàng
+                        $.ajax({
+                            url: '/Cart/Add',
+                            type: 'POST',
+                            data: { Id: productId },
+                            success: function (response) {
+                                if (response.requiresLogin) {
+                                    // Nếu cần đăng nhập, tự động chuyển đến trang đăng nhập
+                                    window.location.href = response.loginUrl || '/Identity/Account/Login';
+                                    return false;
+                                } else if (response.success) {
+                                    $('#notificationMessage').text(response.message);
+                                    var modalEl = document.getElementById('notificationModal');
+                                    if (modalEl) {
+                                        var modal = new bootstrap.Modal(modalEl);
+                                        modal.show();
+                                    }
+                                } else {
+                                    alert(response.message || 'Đã xảy ra lỗi khi thêm sản phẩm vào giỏ hàng!');
+                                }
+                            },
+                            error: function (xhr) {
+                                var errorMessage = 'Đã xảy ra lỗi khi thêm sản phẩm vào giỏ hàng!';
+                                if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    errorMessage = xhr.responseJSON.message;
+                                }
+                                $('#notificationMessage').text(errorMessage);
+                                var modalEl = document.getElementById('notificationModal');
+                                if (modalEl) {
+                                    var modal = new bootstrap.Modal(modalEl);
+                                    modal.show();
+                                }
+                            }
+                        });
+                    } else {
+                        // Nếu hết hàng, hiển thị thông báo
+                        alert('Sản phẩm đã hết hàng.');
+                    }
+                },
+                error: function () {
+                    $('#notificationMessage').text('Đã xảy ra lỗi khi kiểm tra số lượng hàng của sản phẩm!');
+                    var modalEl = document.getElementById('notificationModal');
+                    if (modalEl) {
+                        var modal = new bootstrap.Modal(modalEl);
+                        modal.show();
+                    }
+                }
+            });
+            return false;
+        });
+    });
+
+</script>
+
+<!-- Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1" role="dialog" aria-labelledby="notificationModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="notificationModalLabel">Thông báo</h5>
+                <button type="button" class="close" aria-label="Close" onclick="closeModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="notificationMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closeModal() {
+        $('#notificationModal').modal('hide');
+    }
+</script>

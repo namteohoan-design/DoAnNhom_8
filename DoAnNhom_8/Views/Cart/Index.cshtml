@@ -1,0 +1,211 @@
+@model DoAnNhom_8.Models.ViewModels.UserIndexViewModel
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<section id="cart_items">
+    <div class="container">
+        <div class="breadcrumbs">
+            <ol class="breadcrumb">
+                <li><a asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+                <li class="active">Giỏ hàng</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<div style="height: 50px;"></div>
+<partial name="_NotificationPartial" />
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin: 20px 0;">
+        <strong><i class="fa fa-exclamation-triangle"></i> Lỗi:</strong> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<section id="main_content">
+    <div class="container">
+        @if (Model.CartItems.Count > 0)
+        {
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-hover mb-0" style="background: white;">
+                    <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <tr>
+                            <th style="border: none; padding: 15px;">Hình ảnh</th>
+                            <th style="border: none; padding: 15px;">Tên sản phẩm</th>
+                            <th style="border: none; padding: 15px; text-align: center;">Đơn giá</th>
+                            <th style="border: none; padding: 15px; text-align: center;">Số lượng</th>
+                            <th style="border: none; padding: 15px; text-align: center;">Thành tiền</th>
+                            <th style="border: none; padding: 15px; text-align: center;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <tr style="vertical-align: middle;">
+                                <td style="border: none; padding: 15px;">
+                                    <img src="~/media/products/@item.ImageUrl" alt="@item.ProductName" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                                </td>
+                                <td style="border: none; padding: 15px;">
+                                    <h5 style="margin: 0; font-weight: 600; color: #2c3e50;">@item.ProductName</h5>
+                                </td>
+                                <td style="border: none; padding: 15px; text-align: center;">
+                                    <span style="font-size: 16px; font-weight: 600; color: #e74c3c;">@item.Price.ToString("N0") đ</span>
+                                </td>
+                                <td style="border: none; padding: 15px; text-align: center;">
+                                    <div class="input-group" style="width: 120px; margin: 0 auto;">
+                                        <span class="input-group-btn">
+                                            <a class="btn btn-outline-secondary" asp-controller="Cart" asp-action="Decrease" asp-route-id="@item.ProductId" style="border-radius: 5px 0 0 5px;">-</a>
+                                        </span>
+                                        <input type="text" class="form-control text-center" value="@item.Quantity" readonly style="border-left: none; border-right: none;">
+                                        <span class="input-group-btn">
+                                            <a class="btn btn-outline-secondary" asp-controller="Cart" asp-action="Increase" asp-route-id="@item.ProductId" style="border-radius: 0 5px 5px 0;">+</a>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td style="border: none; padding: 15px; text-align: center;">
+                                    <span style="font-size: 18px; font-weight: bold; color: #27ae60;">@((item.Quantity * item.Price).ToString("N0")) đ</span>
+                                </td>
+                                <td style="border: none; padding: 15px; text-align: center;">
+                                    <a asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm" style="border-radius: 5px;">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <div class="p-3" style="background: #f8f9fa; border-top: 2px solid #dee2e6;">
+                    <a class="btn btn-outline-danger" asp-controller="Cart" asp-action="Clear">
+                        <i class="fa fa-trash"></i> Xóa tất cả sản phẩm
+                    </a>
+                </div>
+            </div>
+            <div style="height: 50px;"></div>
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="bg-white rounded shadow-sm p-4" style="border-top: 4px solid #667eea;">
+                        <h4 class="mb-4" style="color: #2c3e50; font-weight: 600;">
+                            <i class="fa fa-tag"></i> Mã giảm giá
+                        </h4>
+                        <form asp-controller="Cart" asp-action="ApplyDiscount" method="post" class="mb-4">
+                            <div class="input-group">
+                                <input type="text" name="discountCode" class="form-control" placeholder="Nhập mã giảm giá" style="border-radius: 5px 0 0 5px;">
+                                <button type="submit" class="btn btn-primary" style="border-radius: 0 5px 5px 0;">
+                                    <i class="fa fa-check"></i> Áp dụng
+                                </button>
+                            </div>
+                        </form>
+                        <div class="bg-light rounded p-3 mb-4">
+                            <h5 class="mb-3" style="color: #2c3e50; font-weight: 600;">Tóm tắt thanh toán</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li class="d-flex justify-content-between py-2 border-bottom">
+                                    <span class="text-muted">Tổng tiền hàng:</span>
+                                    <strong>@Model.Total.ToString("N0") đ</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-2 border-bottom">
+                                    <span class="text-muted">Phí vận chuyển:</span>
+                                    <strong class="text-success">Miễn phí</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-2 border-bottom">
+                                    <span class="text-muted">Giảm giá:</span>
+                                    <strong class="text-danger">-@Model.Discound.ToString("N0") đ</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-3 mt-2" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 0 -12px -12px -12px;">
+                                    <span style="font-size: 18px; font-weight: 600; color: #2c3e50;">Thành tiền:</span>
+                                    <strong style="font-size: 20px; color: #e74c3c;">@Model.GrandTotal.ToString("N0") đ</strong>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-muted small mb-0">
+                            <i class="fa fa-info-circle"></i> Liên hệ nhân viên trước khi chuyển tiền mua hàng
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="bg-white rounded shadow-sm p-4" style="border-top: 4px solid #27ae60;">
+                        <h4 class="mb-4" style="color: #2c3e50; font-weight: 600;">
+                            <i class="fa fa-user"></i> Thông tin nhận hàng
+                        </h4>
+                        <form asp-controller="Checkout" asp-action="Checkout" method="post">
+                            <div class="form-group mb-3">
+                                <label class="form-label" style="font-weight: 500; color: #2c3e50;">
+                                    <i class="fa fa-user"></i> Họ và tên <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" name="FullName" placeholder="Nhập họ và tên" required style="border-radius: 5px; padding: 10px;">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label" style="font-weight: 500; color: #2c3e50;">
+                                    <i class="fa fa-phone"></i> Số điện thoại <span class="text-danger">*</span>
+                                </label>
+                                <input type="tel" class="form-control" name="PhoneNumber" placeholder="Nhập số điện thoại" pattern="[0-9]{10}" title="Số điện thoại phải là 10 chữ số" required style="border-radius: 5px; padding: 10px;">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label" style="font-weight: 500; color: #2c3e50;">
+                                    <i class="fa fa-map-marker"></i> Địa chỉ nhận hàng <span class="text-danger">*</span>
+                                </label>
+                                <textarea name="Address" rows="2" class="form-control" placeholder="Nhập địa chỉ chi tiết" required style="border-radius: 5px; padding: 10px;"></textarea>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label" style="font-weight: 500; color: #2c3e50;">
+                                    <i class="fa fa-sticky-note"></i> Ghi chú (tùy chọn)
+                                </label>
+                                <textarea name="Note" rows="3" class="form-control" placeholder="Ghi chú cho người bán" style="border-radius: 5px; padding: 10px;"></textarea>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label class="form-label mb-3" style="font-weight: 500; color: #2c3e50;">
+                                    <i class="fa fa-credit-card"></i> Phương thức thanh toán <span class="text-danger">*</span>
+                                </label>
+                                <div class="payment-methods">
+                                    <div class="form-check mb-2 p-3" style="border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer;">
+                                        <input type="radio" name="PaymentMethod" id="cod" value="COD" class="form-check-input" style="margin-top: 5px;">
+                                        <label for="cod" class="form-check-label ms-2" style="cursor: pointer; font-weight: 500;">
+                                            <i class="fa fa-truck"></i> Thanh toán khi nhận hàng (COD)
+                                        </label>
+                                    </div>
+                                    <div class="form-check p-3" style="border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer;">
+                                        <input type="radio" name="PaymentMethod" id="momo" value="MOMO" class="form-check-input" style="margin-top: 5px;">
+                                        <label for="momo" class="form-check-label ms-2" style="cursor: pointer; font-weight: 500;">
+                                            <i class="fa fa-mobile"></i> Thanh toán qua MoMo
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <button type="submit" class="btn btn-block py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 16px; width: 100%;">
+                                    <i class="fa fa-check-circle"></i> Đặt hàng ngay
+                                </button>
+                            }
+                            else
+                            {
+                                <a class="btn btn-block py-3" href="/Identity/Account/Login" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 16px; width: 100%; text-decoration: none; display: block; text-align: center;">
+                                    <i class="fa fa-sign-in"></i> Đăng nhập để thanh toán
+                                </a>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 text-center">
+                        <div class="empty-cart">
+                            <img src="/images/empty_cart_football.png" alt="Giỏ hàng trống" class="img-fluid mb-4 rounded-4 shadow-sm" style="max-height: 400px; object-fit: cover;">
+                            <h2 class="mb-3">Giỏ Hàng Của Bạn Trống Nè?</h2>
+                            <p class="text-muted">Có vẻ như bạn chưa ưng ý món nào phải không.</p>
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">Vào đây xem thử</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<div style="height: 150px;"></div>
+<partial name="_FooterBottomPartial" />

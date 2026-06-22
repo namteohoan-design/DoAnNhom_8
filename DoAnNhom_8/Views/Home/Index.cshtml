@@ -1,0 +1,821 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+<link rel="stylesheet" href="~/css/home.css" />
+
+
+<section id="billboard" class="position-relative overflow-hidden bg-light-blue">
+    <div class="banner">
+        <img src="~/images/sport-logo.jpg?v=2" class="d-block w-100" alt="SportZone Banner">
+
+    </div>
+   
+    <div style="height: 80px;"></div>
+                <div class="container">
+                    <div class="row d-flex align-items-center">
+                        <div class="col-md-6">
+                            <div class="banner-content">
+                                <div style="background: linear-gradient(135deg, #da251d, #ffcd00); color: white; padding: 12px 24px; border-radius: 30px; display: inline-block; margin-bottom: 20px; font-weight: 600; font-size: 14px; letter-spacing: 1px;">
+                                    🔥 SIÊU SALE MÙA HÈ 🔥
+                                </div>
+                                <h1 class="display-4 font-weight-bold mb-4" style="color: #2c3e50; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">Bùng Nổ Năng Lượng</h1>
+                                <p class="lead text-dark pb-4" style="font-size: 20px; font-weight: 400;">Cháy cùng đam mê - Ưu đãi rực rỡ lên đến 40%</p>
+                                <a asp-controller="Product" asp-action="Index" class="btn btn-medium btn-dark text-uppercase btn-rounded-none" style="background: linear-gradient(135deg, #da251d, #ffcd00); border: none; padding: 15px 40px; font-weight: 600;">Sắm Ngay</a>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="image-holder">
+                                <!-- Image Holder -->
+                                <img src="~/images/sport-hero.jpg?v=2" class="img-fluid" alt="Football Hero" style="height: 100%; float: right; border-radius: 12px; object-fit: cover;"/>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>         
+</section>
+<div style="height: 80px;"></div>
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        @* <div class="carousel-item active">
+            <img src="~/images/sport-banner1.jpg?v=2" class="d-block w-100" alt="Khuyến mãi thể thao"/>
+
+        </div> *@
+        <div class="carousel-item">
+            <img src="~/images/sport-banner1.jpg?v=2" class="d-block w-100" alt="Khuyến mãi thể thao">
+
+        </div>
+        <div class="carousel-item active">
+            <img src="~/images/sport-banner2.jpg?v=2" class="d-block w-100" alt="Đồ thể thao chính hãng">
+
+        </div>
+        <!-- Thêm các carousel-item khác nếu cần -->
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+
+</div>
+<div style="height: 80px;"></div>
+<h2 class="display-7 text-dark text-uppercase text-center">Sản Phẩm Vừa Ra Mắt</h2>
+<div style="height: 20px;"></div>
+<section id="mobile-products" class="product-store position-relative padding-large no-padding-top">
+    <div class="container">
+        <div class="row">
+            <div style="height: 100px;"></div>
+            <div class="swiper product-swiper">
+                <div class="swiper-wrapper">
+                    @foreach (var item in Model)
+                    {
+                        <div class="swiper-slide">
+                            <div class="product-card position-relative" style="border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: white; transition: all 0.3s;" onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.1)'; this.style.transform='translateY(-5px)'" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                                <div class="image-holder position-relative" style="overflow: hidden;">
+                                    @if (item.Quantity == 0)
+                                    {
+                                        <span class="badge-outofstock" style="position:absolute;top:10px;right:10px;background:#ff4d4f;color:#fff;padding:5px 10px;border-radius:12px;font-weight:600;z-index:10;">Hết hàng</span>
+                                    }
+                                    @if (item.OldPrice > 0)
+                                    {
+                                        var discountPercent = (int)(((item.OldPrice - item.Price) / item.OldPrice) * 100);
+                                        <span class="badge-sale" style="position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; padding: 6px 10px; border-radius: 20px; font-weight: bold; font-size: 12px; z-index: 10; box-shadow: 0 2px 8px rgba(255,107,107,0.4);">
+                                            -@discountPercent%
+                                        </span>
+                                    }
+                                    <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug">
+                                        <img src="~/media/products/@item.Image" alt="@item.Name" class="img-responsive" style="width: 100%; height: 250px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" />
+                                    </a>
+                                </div>
+                                <div class="card-detail d-flex flex-column align-items-center justify-content-center pt-3 px-3 pb-3" style="min-height: 140px;">
+                                    <div class="text-muted mb-1" style="font-size: 12px;">
+                                        @if (item.Category != null) { <span>@item.Category.Name</span> }
+                                        @if (item.Category != null && item.Brand != null) { <span> &bull; </span> }
+                                        @if (item.Brand != null) { <span>@item.Brand.Name</span> }
+                                    </div>
+                                    <h3 class="card-title text-center mb-2" style="font-size: 14px; font-weight: 600; color: #2c3e50; min-height: 40px; display: flex; align-items: center;">
+                                        <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" style="text-decoration: none; color: inherit;">@item.Name</a>
+                                    </h3>
+                                    <div class="price-section text-center mb-2">
+                                        @if (item.OldPrice > 0)
+                                        {
+                                            <div style="font-size: 13px; color: #999; text-decoration: line-through; margin-bottom: 3px;">
+                                                @item.OldPrice.ToString("N0") đ
+                                            </div>
+                                        }
+                                        <div style="font-size: 18px; font-weight: bold; color: #e74c3c;">
+                                            @item.Price.ToString("N0") đ
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="cart-concern position-absolute" style="bottom: 10px; left: 50%; transform: translateX(-50%); width: 90%; opacity: 0; transition: opacity 0.3s;">
+                                    <div class="cart-button d-flex flex-column gap-2">
+                                        <a href="#" class="btn btn-sm btn-primary add-to-cart" data-product-id="@item.Id" style="border-radius: 5px; font-size: 12px;">
+                                            <i class="fa fa-shopping-cart"></i> Thêm vào giỏ
+                                        </a>
+                                        <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" class="btn btn-sm btn-outline-dark" style="border-radius: 5px; font-size: 12px;">
+                                            Chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    } 
+
+                </div>
+            </div>
+         
+        </div>
+    </div>
+    <div class="swiper-pagination position-absolute text-center"></div>
+</section>
+
+
+
+<!-- Section Featured Sports Products -->
+<section id="smart-watches" class="product-store position-relative padding-large" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 80px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-3" style="color: #2c3e50; font-weight: 700;">
+                <i class="fa fa-running"></i> Sản Phẩm Nổi Bật
+            </h2>
+            <p class="text-muted" style="font-size: 18px;">Giày đá bóng, áo đấu, bóng và phụ kiện chính hãng Nike, Adidas, Puma</p>
+        </div>
+        <div class="swiper product-watch-swiper">
+            <div class="swiper-wrapper">
+                @{
+                    var watchProducts = ViewBag.WatchProducts as List<DoAnNhom_8.Models.ProductModel>;
+                }
+                @if (watchProducts != null && watchProducts.Any())
+                {
+                    @foreach (var item in watchProducts)
+                    {
+                        <div class="swiper-slide">
+                            <div class="product-card h-100" style="border: 1px solid #e0e0e0; border-radius: 16px; overflow: hidden; background: white; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); height: 100%;">
+                                <div class="image-holder position-relative" style="overflow: hidden; height: 280px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                    @if (item.OldPrice > 0)
+                                    {
+                                        var discountPercent = (int)(((item.OldPrice - item.Price) / item.OldPrice) * 100);
+                                        <span class="badge-sale" style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; padding: 8px 14px; border-radius: 25px; font-weight: bold; font-size: 13px; z-index: 10; box-shadow: 0 4px 12px rgba(255,107,107,0.4);">
+                                            -@discountPercent%
+                                        </span>
+                                    }
+                                    <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug">
+                                        <img src="~/media/products/@item.Image" alt="@item.Name" class="img-responsive w-100 h-100" style="object-fit: cover; transition: transform 0.4s;" />
+                                    </a>
+                                </div>
+                                <div class="card-detail p-4" style="display: flex; flex-direction: column; height: calc(100% - 280px);">
+                                    <div class="text-muted mb-1 text-center" style="font-size: 13px;">
+                                        @if (item.Category != null) { <span>@item.Category.Name</span> }
+                                        @if (item.Category != null && item.Brand != null) { <span> &bull; </span> }
+                                        @if (item.Brand != null) { <span>@item.Brand.Name</span> }
+                                    </div>
+                                    <h3 class="card-title text-center mb-3" style="font-size: 16px; font-weight: 600; color: #2c3e50; min-height: 48px; line-height: 1.4;">
+                                        <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" style="text-decoration: none; color: inherit;">@item.Name</a>
+                                    </h3>
+                                    <div class="price-section text-center mb-3" style="flex-grow: 1;">
+                                        @if (item.OldPrice > 0)
+                                        {
+                                            <div class="old-price mb-2" style="font-size: 14px; color: #999; text-decoration: line-through;">
+                                                @item.OldPrice.ToString("N0") đ
+                                            </div>
+                                        }
+                                        <div class="current-price" style="font-size: 22px; font-weight: bold; color: #e74c3c;">
+                                            @item.Price.ToString("N0") đ
+                                        </div>
+                                    </div>
+                                    <div class="product-actions d-flex flex-column gap-2 mt-auto">
+                                        <a href="#" class="add-to-cart btn btn-primary" data-product-id="@item.Id" style="border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 500; text-align: center;">
+                                            <i class="fa fa-shopping-cart"></i> Thêm vào giỏ
+                                        </a>
+                                        <a asp-action="Details" asp-controller="Product" asp-route-slug="@item.Slug" class="btn btn-outline-dark" style="border-radius: 8px; padding: 12px; text-decoration: none; font-weight: 500; text-align: center;">
+                                            <i class="fa fa-eye"></i> Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <div class="empty-state">
+                            <i class="fa fa-futbol" style="font-size: 80px; color: #ddd; margin-bottom: 20px;"></i>
+                            <h4 class="mb-3" style="color: #2c3e50;">Chưa có sản phẩm</h4>
+                            <p class="text-muted mb-4">Hiện tại chưa có sản phẩm trong danh mục này.</p>
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">
+                                <i class="fa fa-shopping-bag"></i> Xem tất cả sản phẩm
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="swiper-button-next" style="color: #667eea;"></div>
+            <div class="swiper-button-prev" style="color: #667eea;"></div>
+        </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Sale - New Modern Design -->
+<section id="yearly-sale" class="sale-section-modern">
+    <div class="container">
+        <div class="sale-content-wrapper">
+            <!-- Left Side - Discount Badge & Info -->
+            <div class="sale-left">
+                <div class="discount-badge-modern">
+                    <span class="discount-number">40</span>
+                    <span class="discount-percent">%</span>
+                    <span class="discount-off">OFF</span>
+                </div>
+                <div class="sale-info-modern">
+                    <div class="holiday-badge" style="display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 30px; margin-bottom: 20px; font-size: 14px; font-weight: 600; letter-spacing: 1px;">
+                        ⚽ HÒA NHỊP THỂ THAO MÙA HÈ ⚽
+                    </div>
+                    <h2 class="sale-title-modern">Siêu Sale Mùa Hè</h2>
+                    <p class="sale-subtitle-modern">Chào hè rực rỡ cùng vô vàn ưu đãi đồ thể thao cực hot</p>
+                    <div class="sale-features-modern">
+                        <div class="feature-item-modern">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Giảm giá lên đến 40% - Áp dụng cho các sản phẩm hot</span>
+                        </div>
+                        <div class="feature-item-modern">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Miễn phí vận chuyển toàn quốc - Giao hàng siêu tốc</span>
+                        </div>
+                        <div class="feature-item-modern">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Tặng kèm phụ kiện thể thao - Đổi trả dễ dàng 30 ngày</span>
+                        </div>
+                    </div>
+                    <a asp-controller="Product" asp-action="Index" class="sale-btn-modern">
+                        <span>Sắm Ngay Đón Hè</span>
+                        <i class="fa fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Side - Product Showcase -->
+            <div class="sale-right">
+                <div class="sale-card-modern">
+                    <div class="sale-card-badge" style="background: linear-gradient(135deg, #da251d, #ffcd00);">MÙA HÈ 2026</div>
+                    <div class="sale-card-content">
+                        <h3>Thời Gian Ưu Đãi Còn Lại</h3>
+                        <p>Chương trình khuyến mãi chỉ còn</p>
+                        <div class="sale-countdown" id="holiday-countdown">
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="days">0</span>
+                                <span class="countdown-label">Ngày</span>
+                            </div>
+                            <div class="countdown-separator">:</div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="hours">0</span>
+                                <span class="countdown-label">Giờ</span>
+                            </div>
+                            <div class="countdown-separator">:</div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="minutes">0</span>
+                                <span class="countdown-label">Phút</span>
+                            </div>
+                            <div class="countdown-separator">:</div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="seconds">0</span>
+                                <span class="countdown-label">Giây</span>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 14px; color: rgba(255,255,255,0.9);">
+                            <i class="fa fa-gift"></i> Mua sớm nhận quà lớn - Đặt hàng ngay!
+                        </p>
+                    </div>
+                </div>
+                <div class="sale-image-wrapper">
+                    <div class="sale-image-glow"></div>
+                    <img src="~/images/sport-sale.jpg?v=2" alt="Khuyến mãi thể thao" class="sale-image-modern" onerror="this.style.display='none';">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="latest-blog" class="padding-large">
+    <div class="container">
+        <div class="row">
+            <div class="display-header d-flex justify-content-between pb-3">
+                <h2 class="display-7 text-dark text-uppercase">Tin Tức Bóng Đá</h2>
+                <div class="btn-right">
+                    <a asp-controller="Pages" asp-action="Blog" class="btn btn-medium btn-normal text-uppercase">Đọc Blog</a>
+                </div>
+            </div>
+            <div class="post-grid d-flex flex-wrap justify-content-between">
+                @if (ViewBag.LatestPosts != null)
+                {
+                    foreach (var post in ViewBag.LatestPosts as IEnumerable<DoAnNhom_8.Models.PostModel>)
+                    {
+                        <div class="col-lg-4 col-sm-12 mb-4">
+                            <div class="card border-none me-3 h-100">
+                                <div class="card-image" style="height: 250px; overflow: hidden; border-radius: 8px;">
+                                    <img src="~/media/posts/@post.Image" alt="@post.Title" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/images/noimage.jpg'">
+                                </div>
+                                <div class="card-body text-uppercase px-0">
+                                    <div class="card-meta text-muted mb-2">
+                                        <span class="meta-date">@post.CreatedAt.ToString("dd/MM/yyyy")</span>
+                                    </div>
+                                    <h3 class="card-title" style="font-size: 18px; font-weight: bold; line-height: 1.4;">
+                                        <a asp-controller="Pages" asp-action="Blog" style="color: #2c3e50; text-decoration: none;">@post.Title</a>
+                                    </h3>
+                                    <p class="text-lowercase" style="font-size: 14px; color: #666; text-transform: none !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">@post.Summary</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section id="testimonials" class="position-relative">
+    <div class="container">
+        <div class="row">
+            <div class="review-content position-relative">
+                <div class="swiper-icon swiper-arrow swiper-arrow-prev position-absolute d-flex align-items-center">
+                    <svg class="chevron-left">
+                        <use xlink:href="#chevron-left" />
+                    </svg>
+                </div>
+                <div class="swiper testimonial-swiper">
+                    <div class="quotation text-center">
+                        <svg class="quote">
+                            <use xlink:href="#quote" />
+                        </svg>
+                    </div>
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide text-center d-flex justify-content-center">
+                            <div class="review-item col-md-10">
+                                <i class="icon icon-review"></i>
+                                <blockquote>“Sản phẩm chất lượng cao, dịch vụ chăm sóc khách hàng tuyệt vời. Tôi rất hài lòng với trải nghiệm mua sắm tại đây. Đội ngũ tư vấn nhiệt tình, sản phẩm đúng như mô tả và giao hàng nhanh chóng.”</blockquote>
+                                <div class="rating">
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-half">
+                                        <use xlink:href="#star-half"></use>
+                                    </svg>
+                                    <svg class="star star-empty">
+                                        <use xlink:href="#star-empty"></use>
+                                    </svg>
+                                </div>
+                                <div class="author-detail">
+                                    <div class="name text-dark text-uppercase pt-2">Nguyễn Thị Mai</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide text-center d-flex justify-content-center">
+                            <div class="review-item col-md-10">
+                                <i class="icon icon-review"></i>
+                                <blockquote>“Đồ thể thao mua tại đây chất lượng rất tốt, giày Nike và Adidas chính hãng, giá cả hợp lý và có nhiều chương trình khuyến mãi hấp dẫn. Tôi sẽ giới thiệu cho bạn bè và người thân.”</blockquote>
+                                <div class="rating">
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-fill">
+                                        <use xlink:href="#star-fill"></use>
+                                    </svg>
+                                    <svg class="star star-half">
+                                        <use xlink:href="#star-half"></use>
+                                    </svg>
+                                    <svg class="star star-empty">
+                                        <use xlink:href="#star-empty"></use>
+                                    </svg>
+                                </div>
+                                <div class="author-detail">
+                                    <div class="name text-dark text-uppercase pt-2">Trần Văn Hùng</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-icon swiper-arrow swiper-arrow-next position-absolute d-flex align-items-center">
+                    <svg class="chevron-right">
+                        <use xlink:href="#chevron-right" />
+                    </svg>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="subscribe" class="container-grid padding-large position-relative overflow-hidden">
+    <div class="container">
+        <div class="row">
+            <div class="subscribe-content bg-dark d-flex flex-wrap justify-content-center align-items-center padding-medium">
+                <div class="col-md-6 col-sm-12">
+                    <div class="display-header pe-3">
+                        <h2 class="display-7 text-uppercase text-light">Đăng Ký Ngay</h2>
+                        <p>Nhận tin tức mới nhất, cập nhật và ưu đãi trực tiếp vào hộp thư của bạn.</p>
+                    </div>
+                </div>
+                <div class="col-md-5 col-sm-12">
+                    <form class="subscription-form validate">
+                        <div class="input-group flex-wrap">
+                            <input class="form-control btn-rounded-none" type="email" name="EMAIL" placeholder="Nhập địa chỉ email của bạn" required="">
+                            <button class="btn btn-medium btn-primary text-uppercase btn-rounded-none" type="submit" name="subscribe">Đăng Ký</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Services Section -->
+<section id="company-services" class="padding-large bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="display-header text-uppercase text-dark text-center pb-5">
+                <h2 class="display-5 fw-bold" style="color: #2c3e50;">Dịch Vụ Của Chúng Tôi</h2>
+                <p class="lead text-muted">Cam kết mang đến trải nghiệm mua sắm tốt nhất cho khách hàng</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-truck" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Giao Hàng Nhanh Chóng</h4>
+                    <p class="text-muted">Chúng tôi cam kết giao hàng trong vòng 24-48 giờ trên toàn quốc. Miễn phí vận chuyển cho đơn hàng trên 2 triệu đồng.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-shield-alt" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Bảo Hành Chính Hãng</h4>
+                    <p class="text-muted">Tất cả sản phẩm đều được bảo hành chính hãng từ 12-24 tháng. Hỗ trợ bảo hành tại nhà cho khách hàng.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-headset" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Hỗ Trợ 24/7</h4>
+                    <p class="text-muted">Đội ngũ tư vấn chuyên nghiệp sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi. Hotline: 1900-xxxx</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-money-bill-wave" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Thanh Toán Linh Hoạt</h4>
+                    <p class="text-muted">Hỗ trợ nhiều phương thức thanh toán: COD, MoMo, thẻ tín dụng, chuyển khoản ngân hàng.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-sync-alt" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Đổi Trả Dễ Dàng</h4>
+                    <p class="text-muted">Chính sách đổi trả trong vòng 7 ngày nếu sản phẩm có lỗi từ nhà sản xuất. Hoàn tiền 100% nếu không hài lòng.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 h-100" style="background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="service-icon mb-4" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-tools" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #2c3e50;">Lắp Đặt Chuyên Nghiệp</h4>
+                    <p class="text-muted">Dịch vụ lắp đặt tại nhà miễn phí cho đơn hàng trên 5 triệu. Đội ngũ kỹ thuật viên chuyên nghiệp, tận tâm.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="instagram" class="padding-large overflow-hidden no-padding-top">
+    <div class="container">
+        <div class="row">
+            <div class="display-header text-uppercase text-dark text-center pb-3">
+                <h2 class="display-7">Đồ Bóng Đá Trên Instagram</h2>
+            </div>
+            <div class="d-flex flex-wrap">
+                <figure class="instagram-item pe-2">
+                    <a asp-controller="Pages" asp-action="Blog" class="image-link position-relative">
+                        <img src="~/media/products/real_madrid_jersey_insta.png" alt="Áo đấu bóng đá" class="insta-image">
+                        <div class="icon-overlay position-absolute d-flex justify-content-center">
+                            <svg class="instagram">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </div>
+                    </a>
+                </figure>
+                <figure class="instagram-item pe-2">
+                    <a asp-controller="Pages" asp-action="Blog" class="image-link position-relative">
+                        <img src="~/media/products/nike_football_boot_insta.png" alt="Giày đá bóng" class="insta-image">
+                        <div class="icon-overlay position-absolute d-flex justify-content-center">
+                            <svg class="instagram">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </div>
+                    </a>
+                </figure>
+                <figure class="instagram-item pe-2">
+                    <a asp-controller="Product" asp-action="Index" class="image-link position-relative">
+                        <img src="~/media/products/nike_football_insta.png" alt="Bóng đá" class="insta-image">
+                        <div class="icon-overlay position-absolute d-flex justify-content-center">
+                            <svg class="instagram">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </div>
+                    </a>
+                </figure>
+                <figure class="instagram-item pe-2">
+                    <a asp-controller="Product" asp-action="Index" class="image-link position-relative">
+                        <img src="~/media/products/football_shorts_insta.png" alt="Quần short bóng đá" class="insta-image">
+                        <div class="icon-overlay position-absolute d-flex justify-content-center">
+                            <svg class="instagram">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </div>
+                    </a>
+                </figure>
+                <figure class="instagram-item pe-2">
+                    <a asp-controller="Product" asp-action="Index" class="image-link position-relative">
+                        <img src="~/media/products/goalkeeper_gloves_insta.png" alt="Phụ kiện bóng đá" class="insta-image">
+                        <div class="icon-overlay position-absolute d-flex justify-content-center">
+                            <svg class="instagram">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </div>
+                    </a>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+<partial name="_FooterPartial" />
+<partial name="_FooterBottomPartial" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $('.add-to-cart').click(function (e) {
+        e.preventDefault();
+        var productId = $(this).data('product-id');
+
+        // Gửi yêu cầu AJAX để kiểm tra số lượng hàng của sản phẩm
+        $.ajax({
+            url: '/Product/CheckQuantity?id=' + productId,
+            type: 'GET',
+            success: function (response) {
+                if (response.success) {
+                    // Nếu còn hàng, thêm vào giỏ hàng
+                    $.ajax({
+                        url: '/Cart/Add',
+                        type: 'POST',
+                        data: { Id: productId },
+                        success: function (response) {
+                            if (response.requiresLogin) {
+                                // Nếu cần đăng nhập, tự động chuyển đến trang đăng nhập
+                                window.location.href = response.loginUrl || '/Identity/Account/Login';
+                            } else if (response.success) {
+                                var messageEl = document.getElementById('notificationMessage');
+                                var modalEl = document.getElementById('notificationModal');
+                                if (messageEl) messageEl.textContent = response.message;
+                                if (modalEl) {
+                                    var modal = new bootstrap.Modal(modalEl);
+                                    modal.show();
+                                }
+                            } else {
+                                alert(response.message || 'Đã xảy ra lỗi khi thêm sản phẩm vào giỏ hàng!');
+                            }
+                        },
+                        error: function (xhr) {
+                            var errorMessage = 'Đã xảy ra lỗi khi thêm sản phẩm vào giỏ hàng!';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+                            var messageEl = document.getElementById('notificationMessage');
+                            var modalEl = document.getElementById('notificationModal');
+                            if (messageEl) messageEl.textContent = errorMessage;
+                            if (modalEl) {
+                                var modal = new bootstrap.Modal(modalEl);
+                                modal.show();
+                            }
+                        }
+                    });
+                } else {
+                    // Nếu hết hàng, hiển thị thông báo
+                    alert('Sản phẩm đã hết hàng.');
+                }
+            },
+            error: function () {
+                var messageEl = document.getElementById('notificationMessage');
+                var modalEl = document.getElementById('notificationModal');
+                if (messageEl) messageEl.textContent = 'Đã xảy ra lỗi khi kiểm tra số lượng hàng của sản phẩm!';
+                if (modalEl) {
+                    var modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                }
+            }
+        });
+    });
+
+    // Khởi tạo Swiper cho phần Sản phẩm Nổi Bật
+    document.addEventListener('DOMContentLoaded', function() {
+        var watchSwiper = new Swiper('.product-watch-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 40,
+                },
+            },
+        });
+    });
+
+</script>
+
+
+<!-- Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1" role="dialog" aria-labelledby="notificationModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="notificationModalLabel">Thông báo</h5>
+                <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="notificationMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closeModal() {
+        var modalElement = document.getElementById('notificationModal');
+        if (modalElement) {
+            var modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+                modal.hide();
+            } else {
+                var bsModal = new bootstrap.Modal(modalElement);
+                bsModal.hide();
+            }
+        }
+    }
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var myCarousel = document.getElementById('myCarousel');
+        if (myCarousel) {
+            var carouselItems = myCarousel.querySelectorAll('.carousel-item');
+            var totalItems = carouselItems.length;
+            
+            if (totalItems > 0) {
+                var currentIndex = 0;
+
+                function updateCarousel() {
+                    // Loại bỏ lớp active khỏi tất cả các phần tử
+                    for (var i = 0; i < totalItems; i++) {
+                        if (carouselItems[i]) {
+                            carouselItems[i].classList.remove('active');
+                        }
+                    }
+                    // Thêm lớp active cho phần tử tiếp theo
+                    if (carouselItems[currentIndex]) {
+                        carouselItems[currentIndex].classList.add('active');
+                    }
+                    // Tăng chỉ số currentIndex
+                    currentIndex = (currentIndex + 1) % totalItems;
+                }
+
+                setInterval(updateCarousel, 3000); // 3000 milliseconds = 3 seconds
+            }
+        }
+    });
+
+    // Countdown đến cuối chương trình khuyến mãi mùa hè
+    function updateHolidayCountdown() {
+        const holidayDate = new Date('2026-07-31T23:59:59+07:00');
+        const now = new Date();
+        const difference = holidayDate - now;
+
+        if (difference > 0) {
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        } else {
+            document.getElementById('days').textContent = '00';
+            document.getElementById('hours').textContent = '00';
+            document.getElementById('minutes').textContent = '00';
+            document.getElementById('seconds').textContent = '00';
+        }
+    }
+
+    // Cập nhật countdown mỗi giây
+    updateHolidayCountdown();
+    setInterval(updateHolidayCountdown, 1000);
+</script>
+
+<style>
+    .zalo-floating-icon {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background-color: #0068ff;
+        color: white !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(0, 104, 255, 0.4);
+        transition: transform 0.3s ease;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 20px;
+        font-family: Arial, sans-serif;
+    }
+    .zalo-floating-icon:hover {
+        transform: scale(1.1);
+        color: white;
+    }
+    .zalo-floating-text {
+        position: fixed;
+        bottom: 45px;
+        right: 110px;
+        background-color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        font-weight: bold;
+        color: #0068ff;
+        z-index: 9998;
+        display: none;
+        animation: fadeIn 0.3s ease;
+        white-space: nowrap;
+    }
+    .zalo-floating-wrapper:hover .zalo-floating-text {
+        display: block;
+    }
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateX(10px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+</style>
+
+<div class="zalo-floating-wrapper">
+    <div class="zalo-floating-text">Chat Zalo: 0985517786</div>
+    <a href="https://zalo.me/0985517786" target="_blank" class="zalo-floating-icon">
+        Zalo
+    </a>
+</div>

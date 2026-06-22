@@ -1,0 +1,90 @@
+@page
+@model ResendEmailConfirmationModel
+@{
+    ViewData["Title"] = "Gửi Lại Mail Xác Nhận";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background-color: #000000;
+        color: white;
+        border-bottom: none;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .form-control {
+        border-radius: 5px;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        background-color: #008bff;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        width: 100%;
+        font-weight: bold;
+    }
+
+        .btn-primary:hover {
+            background-color: #000000;
+        }
+</style>
+
+<div style="height: 60px;"></div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="text-center m-0 py-2">@ViewData["Title"]</h2>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted text-center mb-4">
+                        Nhập địa chỉ email của bạn để chúng tôi gửi lại liên kết xác nhận tài khoản.
+                    </p>
+
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                        
+                        <div class="mb-4">
+                            <label asp-for="Input.Email" class="form-label font-weight-bold">Địa chỉ Email</label>
+                            <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="Nhập email của bạn" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Gửi Liên Kết Xác Nhận</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a asp-page="./Login" class="text-muted" style="text-decoration: none;"><i class="fas fa-arrow-left"></i> Quay lại đăng nhập</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

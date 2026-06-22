@@ -1,0 +1,19 @@
+## Ignore Visual Studio files and build outputs
+.vs/
+[Db]in/
+[Oo]bj/
+[Pp]ublish/
+publish_output/
+*.zip
+*.user
+*.suo
+*.userosscache
+*.sln.docstate
+
+## Ignore report files
+*.docx
+*.pdf
+
+## Ignore SQL and Python scripts as requested by user
+*.sql
+*.py

@@ -1,0 +1,50 @@
+@model IEnumerable<ProductModel>
+@{
+    ViewData["Title"] = "Danh Sách Sản Phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a asp-action="Create" class="btn btn-success" asp-controller="Product" target="_blank">
+        <i class="fa fa-plus"></i> Thêm Sản Phẩm
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Sản Phẩm</th>
+            <th scope="col">Chi Tiết Sản Phẩm</th>
+            <th scope="col">Giá Mới</th>
+            <th scope="col">Giá Cũ</th>
+            <th scope="col">Hình Ảnh</th>
+            <th scope="col">Loại</th>
+            <th scope="col">Thương Hiệu</th>
+            <th scope="col">Slug</th>
+            <th scope="col">Hành Động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th scope="row">@item.Id</th>
+                <td>@item.Name</td>
+                <td>@Html.Raw(@item.Description)</td>
+                <td>@item.Price</td>
+                <td>@item.OldPrice</td> <!-- Hiển thị giá cũ -->
+                <td><img src="~/media/products/@item.Image" width="50"></td>
+                <td>@item.Category.Name</td>
+                <td>@item.Brand.Name</td>
+                <td>@item.Slug</td>
+                <td>
+                    <a asp-action="Edit" class="btn btn-warning btn-sm" asp-controller="Product" asp-route-Id="@item.Id" target="_blank">Sửa</a>
+                    <a asp-action="Delete" class="btn btn-danger btn-sm" asp-controller="Product" asp-route-Id="@item.Id" target="_blank" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+        </table>
+    </div>
+</div>

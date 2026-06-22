@@ -1,0 +1,56 @@
+@page
+@model LoginWith2faModel
+@{
+    ViewData["Title"] = "Xác thực hai yếu tố (2FA)";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 p-4 bg-white">
+                <div class="text-center mb-4">
+                    <div class="d-inline-block bg-primary bg-opacity-10 text-primary p-3 rounded-circle mb-3" style="width: 70px; height: 70px; background-color: #e6f0fa;">
+                        <i class="fa fa-shield-alt fa-2x" style="color: #007bff; line-height: 40px;"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">@ViewData["Title"]</h3>
+                    <p class="text-muted" style="font-size: 14px;">Tài khoản của bạn đã được bảo vệ bằng ứng dụng xác thực 2 lớp. Vui lòng nhập mã OTP 6 số bên dưới để tiếp tục đăng nhập.</p>
+                </div>
+
+                <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+                    <input asp-for="RememberMe" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.TwoFactorCode" class="form-control border-2 shadow-sm" autocomplete="off" placeholder="Nhập mã 6 số" style="border-radius: 8px;" required />
+                        <label asp-for="Input.TwoFactorCode" class="form-label">Mã xác thực gồm 6 chữ số</label>
+                        <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="Input.RememberMachine" class="form-check-input" style="cursor: pointer;" />
+                            <label asp-for="Input.RememberMachine" class="form-check-label text-muted" style="cursor: pointer;">
+                                Nhớ trình duyệt/thiết bị này
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 border-0 mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; font-weight: 600;">Xác nhận Đăng nhập</button>
+                </form>
+
+                <hr class="text-muted">
+
+                <div class="text-center mt-3">
+                    <p class="text-muted mb-0" style="font-size: 14px;">
+                        Không thể truy cập thiết bị xác thực? 
+                        <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl" class="text-primary fw-semibold text-decoration-none">Đăng nhập bằng mã khôi phục</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

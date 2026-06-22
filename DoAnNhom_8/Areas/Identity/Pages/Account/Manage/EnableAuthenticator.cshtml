@@ -1,0 +1,82 @@
+@page
+@model EnableAuthenticatorModel
+@{
+    ViewData["Title"] = "Cấu hình ứng dụng xác thực (2FA)";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3 class="mb-4" style="color: #2c3e50; font-weight: 700;">@ViewData["Title"]</h3>
+<div class="card shadow-sm border-0 rounded-3 p-4 bg-white">
+    <p class="lead" style="font-size: 16px; color: #555;">Để sử dụng ứng dụng xác thực 2 lớp (Google/Microsoft Authenticator), vui lòng thực hiện các bước sau:</p>
+    <ol class="list-group list-group-numbered border-0">
+        <li class="list-group-item border-0 ps-0 mb-3" style="background: transparent;">
+            <span class="fw-semibold text-dark">Tải xuống ứng dụng xác thực hai yếu tố (2FA):</span>
+            <div class="mt-2 ms-3">
+                Tải <strong>Microsoft Authenticator</strong> cho 
+                <a href="https://go.microsoft.com/fwlink/?Linkid=825072" target="_blank" class="text-primary text-decoration-none">Android <i class="fa fa-external-link-alt small"></i></a> hoặc 
+                <a href="https://go.microsoft.com/fwlink/?Linkid=825073" target="_blank" class="text-primary text-decoration-none">iOS <i class="fa fa-external-link-alt small"></i></a>.
+            </div>
+            <div class="mt-1 ms-3">
+                Hoặc tải <strong>Google Authenticator</strong> cho 
+                <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&amp;hl=vi" target="_blank" class="text-primary text-decoration-none">Android <i class="fa fa-external-link-alt small"></i></a> hoặc 
+                <a href="https://itunes.apple.com/us/app/google-authenticator/id388497605?mt=8" target="_blank" class="text-primary text-decoration-none">iOS <i class="fa fa-external-link-alt small"></i></a>.
+            </div>
+        </li>
+        <li class="list-group-item border-0 ps-0 mb-3" style="background: transparent;">
+            <span class="fw-semibold text-dark">Quét mã QR dưới đây bằng ứng dụng của bạn:</span>
+            <p class="text-muted mt-1">Hoặc nhập mã khóa bí mật này vào ứng dụng nếu không thể quét ảnh: <kbd class="bg-dark text-white px-2 py-1 rounded" style="font-size: 14px; font-family: monospace; letter-spacing: 1px;">@Model.SharedKey</kbd> (Không phân biệt chữ hoa/thường và dấu cách).</p>
+            
+            <!-- Vùng hiển thị mã QR -->
+            <div class="my-4 d-flex justify-content-start align-items-center">
+                <div id="qrCode" class="border p-3 bg-light rounded" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: inline-block;"></div>
+            </div>
+            
+            <div id="qrCodeData" data-url="@Model.AuthenticatorUri" class="d-none"></div>
+        </li>
+        <li class="list-group-item border-0 ps-0 mb-3" style="background: transparent;">
+            <span class="fw-semibold text-dark">Nhập mã xác thực để kích hoạt:</span>
+            <p class="text-muted mt-1">Sau khi quét mã QR hoặc nhập khóa, ứng dụng xác thực trên điện thoại sẽ hiển thị một mã số gồm 6 chữ số thay đổi liên tục. Vui lòng nhập mã đó vào ô dưới đây để hoàn tất thiết lập:</p>
+            <div class="row mt-3">
+                <div class="col-md-6 col-lg-5">
+                    <form id="send-code" method="post">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Code" class="form-control border-2 shadow-sm" autocomplete="off" placeholder="Nhập mã 6 số" style="border-radius: 8px;" required />
+                            <label asp-for="Input.Code" class="control-label form-label">Mã xác thực gồm 6 chữ số</label>
+                            <span asp-validation-for="Input.Code" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; font-weight: 600;">Xác minh và Kích hoạt</button>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mt-2"></div>
+                    </form>
+                </div>
+            </div>
+        </li>
+    </ol>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <!-- Load thư viện qrcode.js từ jsDelivr CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+            
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            var qrCodeEl = document.getElementById("qrCode");
+            var qrCodeDataEl = document.getElementById("qrCodeData");
+            if (qrCodeEl && qrCodeDataEl) {
+                var qrUrl = qrCodeDataEl.getAttribute("data-url");
+                if (qrUrl) {
+                    new QRCode(qrCodeEl, {
+                        text: qrUrl,
+                        width: 180,
+                        height: 180,
+                        colorDark : "#000000",
+                        colorLight : "#ffffff",
+                        correctLevel : QRCode.CorrectLevel.H
+                    });
+                }
+            }
+        });
+    </script>
+}

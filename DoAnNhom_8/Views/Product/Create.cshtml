@@ -1,0 +1,150 @@
+@model DoAnNhom_8.Models.ViewModels.ProductEditViewModel
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-gradient-primary py-4 text-center text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h2 class="mb-0 fw-bold text-white"><i class="fa fa-plus-circle me-2"></i>Thêm Sản Phẩm Mới</h2>
+                    <p class="mb-0 text-white-50 mt-1">Điền đầy đủ thông tin bên dưới để tạo sản phẩm</p>
+                </div>
+                <div class="card-body p-5 bg-light">
+                    <form asp-action="Create" asp-controller="Product" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+                        <!-- Row 1: Tên sản phẩm -->
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold text-secondary"><i class="fa fa-font me-1"></i> Tên sản phẩm</label>
+                            <input asp-for="Name" class="form-control form-control-lg border-2 shadow-sm" placeholder="Nhập tên sản phẩm..." required />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Row 2: Mô tả (CKEditor) -->
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary"><i class="fa fa-pencil-square-o me-1"></i> Mô tả chi tiết</label>
+                            <textarea asp-for="Description" class="form-control" rows="8"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Row 3: Giá, Giá cũ, Số lượng -->
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="Price" class="form-label fw-bold text-secondary"><i class="fa fa-money me-1"></i> Giá hiện tại (VNĐ)</label>
+                                <input asp-for="Price" class="form-control border-2 shadow-sm" type="number" step="1000" placeholder="0" required />
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="OldPrice" class="form-label fw-bold text-secondary"><i class="fa fa-history me-1"></i> Giá cũ (Nếu có)</label>
+                                <input asp-for="OldPrice" class="form-control border-2 shadow-sm" type="number" step="1000" placeholder="0" />
+                                <span asp-validation-for="OldPrice" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Quantity" class="form-label fw-bold text-secondary"><i class="fa fa-cubes me-1"></i> Số lượng tồn kho</label>
+                                <input asp-for="Quantity" class="form-control border-2 shadow-sm" type="number" min="0" placeholder="0" required />
+                                <span asp-validation-for="Quantity" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row: Danh mục & Thương hiệu -->
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="CategoryId" class="form-label fw-bold text-secondary"><i class="fa fa-folder-open me-1"></i> Danh mục</label>
+                                <select asp-for="CategoryId" class="form-select border-2 shadow-sm" asp-items="ViewBag.Categories" required>
+                                    <option value="">-- Chọn danh mục --</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="BrandId" class="form-label fw-bold text-secondary"><i class="fa fa-copyright me-1"></i> Thương hiệu</label>
+                                <select asp-for="BrandId" class="form-select border-2 shadow-sm" asp-items="ViewBag.Brands" required>
+                                    <option value="">-- Chọn thương hiệu --</option>
+                                </select>
+                                <span asp-validation-for="BrandId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Kích thước, Trạng thái kho, Thẻ (Tags) -->
+                        <div class="row g-4 mb-4 align-items-start">
+                            <div class="col-md-4">
+                                <label asp-for="Size" class="form-label fw-bold text-secondary"><i class="fa fa-expand me-1"></i> Kích thước (Size)</label>
+                                <input asp-for="Size" class="form-control border-2 shadow-sm" placeholder="Ví dụ: M, L, XL, 39, 40" required />
+                                <span asp-validation-for="Size" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="StockStatus" class="form-label fw-bold text-secondary"><i class="fa fa-check-square-o me-1"></i> Trạng thái kho</label>
+                                <select asp-for="StockStatus" class="form-select border-2 shadow-sm">
+                                    <option value="0">Còn hàng</option>
+                                    <option value="1">Hết hàng</option>
+                                </select>
+                                <span asp-validation-for="StockStatus" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-secondary d-block"><i class="fa fa-tags me-1"></i> Phân loại thẻ sản phẩm</label>
+                                <div class="card p-3 border-2 shadow-sm bg-white rounded-3">
+                                    <div class="form-check mb-2">
+                                        <input asp-for="IsFeatured" class="form-check-input border-2" type="checkbox" />
+                                        <label asp-for="IsFeatured" class="form-check-label fw-semibold text-dark">Sản phẩm nổi bật</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input asp-for="IsNew" class="form-check-input border-2" type="checkbox" />
+                                        <label asp-for="IsNew" class="form-check-label fw-semibold text-dark">Hàng mới về</label>
+                                    </div>
+                                    <div class="form-check mb-0">
+                                        <input asp-for="IsClearance" class="form-check-input border-2" type="checkbox" />
+                                        <label asp-for="IsClearance" class="form-check-label fw-semibold text-dark">Sản phẩm thanh lý</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Ảnh chính & Ảnh phụ -->
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="ImageUpload" class="form-label fw-bold text-secondary"><i class="fa fa-image me-1"></i> Hình ảnh chính</label>
+                                <input asp-for="ImageUpload" class="form-control border-2 shadow-sm" type="file" accept="image/*" required />
+                                <span asp-validation-for="ImageUpload" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-8">
+                                <label asp-for="AuxiliaryImages" class="form-label fw-bold text-secondary"><i class="fa fa-image me-1"></i> Ảnh phụ (Có thể chọn tối đa 2 ảnh - Tùy chọn)</label>
+                                <input asp-for="AuxiliaryImages" class="form-control border-2 shadow-sm" type="file" accept="image/*" multiple />
+                                <span asp-validation-for="AuxiliaryImages" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 6: Video URL -->
+                        <div class="mb-4">
+                            <label asp-for="VideoUrl" class="form-label fw-bold text-secondary"><i class="fa fa-youtube-play me-1"></i> Đường dẫn Video giới thiệu (YouTube)</label>
+                            <input asp-for="VideoUrl" class="form-control border-2 shadow-sm" placeholder="Ví dụ: https://www.youtube.com/watch?v=..." />
+                            <span asp-validation-for="VideoUrl" class="text-danger small"></span>
+                        </div>
+
+                        <hr class="my-4 border-2" />
+
+                        <!-- Nút hành động -->
+                        <div class="d-flex justify-content-end gap-3">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-4 py-2 border-0" style="background:#6c757d;"><i class="fa fa-arrow-left"></i> Hủy & Quay lại</a>
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-2 border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"><i class="fa fa-save"></i> Lưu sản phẩm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('Description', {
+            height: 300,
+            removeButtons: 'About',
+            placeholder: 'Nhập mô tả sản phẩm ở đây...'
+        });
+    </script>
+}

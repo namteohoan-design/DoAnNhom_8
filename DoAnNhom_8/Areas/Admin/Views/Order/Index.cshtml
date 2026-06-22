@@ -1,0 +1,122 @@
+@model IEnumerable<DoAnNhom_8.Models.OrderModel>
+@using DoAnNhom_8.Models
+@{
+    ViewData["Title"] = "Quản Lý Đơn Hàng";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"]</h2>
+</div>
+
+@{
+    int? currentStatus = ViewBag.CurrentStatus as int?;
+    int? currentPaymentStatus = ViewBag.CurrentPaymentStatus as int?;
+}
+
+<div class="row align-items-center mb-4">
+    <div class="col-lg-8">
+        <ul class="nav nav-tabs border-0">
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == null ? "active fw-bold bg-dark text-white" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = (int?)null, paymentStatus = currentPaymentStatus })">
+                    Tất cả đơn hàng
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == SD.Status_PendingConfirmation ? "active fw-bold bg-warning text-dark" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = SD.Status_PendingConfirmation, paymentStatus = currentPaymentStatus })">
+                    Chờ Xác Nhận
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == SD.Status_Processing ? "active fw-bold bg-primary text-white" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = SD.Status_Processing, paymentStatus = currentPaymentStatus })">
+                    Đang Xử Lý
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == SD.Status_Shipped ? "active fw-bold bg-secondary text-white" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = SD.Status_Shipped, paymentStatus = currentPaymentStatus })">
+                    Đang Giao
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == SD.Status_Delivered ? "active fw-bold bg-success text-white" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = SD.Status_Delivered, paymentStatus = currentPaymentStatus })">
+                    Đã Giao
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a class="nav-link @(currentStatus == SD.Status_Cancelled ? "active fw-bold bg-danger text-white" : "btn-light text-dark") me-1 rounded" href="@Url.Action("Index", "Order", new { Area = "Admin", status = SD.Status_Cancelled, paymentStatus = currentPaymentStatus })">
+                    Đã Hủy
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="col-lg-4 text-lg-end mt-2 mt-lg-0">
+        <span class="fw-bold me-2"><i class="fa fa-filter"></i> Lọc thanh toán:</span>
+        <div class="btn-group btn-group-sm" role="group">
+            <a class="btn @(currentPaymentStatus == null ? "btn-dark" : "btn-outline-dark")" href="@Url.Action("Index", "Order", new { Area = "Admin", status = currentStatus, paymentStatus = (int?)null })">Tất cả</a>
+            <a class="btn @(currentPaymentStatus == SD.PaymentStatus_Unpaid ? "btn-danger" : "btn-outline-danger")" href="@Url.Action("Index", "Order", new { Area = "Admin", status = currentStatus, paymentStatus = SD.PaymentStatus_Unpaid })">Chưa TT</a>
+            <a class="btn @(currentPaymentStatus == SD.PaymentStatus_Paid ? "btn-success" : "btn-outline-success")" href="@Url.Action("Index", "Order", new { Area = "Admin", status = currentStatus, paymentStatus = SD.PaymentStatus_Paid })">Đã TT</a>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 text-center">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" class="py-3">Mã Đơn Hàng</th>
+                    <th scope="col" class="py-3">Khách Hàng</th>
+                    <th scope="col" class="py-3">Ngày Đặt</th>
+                    <th scope="col" class="py-3">Trạng Thái Đơn Hàng</th>
+                    <th scope="col" class="py-3">Trạng Thái Thanh Toán</th>
+                    <th scope="col" class="py-3">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="align-middle">
+                        <td class="fw-bold">@item.Ordercode</td>
+                        <td>@item.UserName</td>
+                        <td>@item.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (item.Status == SD.Status_Cancelled)
+                            {
+                                <span class="badge bg-danger">Đã Hủy</span>
+                            }
+                            else if (item.Status == SD.Status_PendingConfirmation)
+                            {
+                                <span class="badge bg-warning text-dark">Chờ Xác Nhận</span>
+                            }
+                            else if (item.Status == SD.Status_Processing)
+                            {
+                                <span class="badge bg-primary">Đang Xử Lý</span>
+                            }
+                            else if (item.Status == SD.Status_Shipped)
+                            {
+                                <span class="badge bg-secondary">Đang Giao</span>
+                            }
+                            else if (item.Status == SD.Status_Delivered)
+                            {
+                                <span class="badge bg-success">Đã Giao</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.PaymentStatus == SD.PaymentStatus_Paid)
+                            {
+                                <span class="badge bg-success"><i class="fa fa-check-circle"></i> Đã Thanh Toán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger"><i class="fa fa-times-circle"></i> Chưa Thanh Toán</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Details" class="btn btn-info btn-sm text-white" asp-controller="Order" asp-route-orderCode="@item.Ordercode">
+                                <i class="fa fa-eye"></i> Xem / Xử lý
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

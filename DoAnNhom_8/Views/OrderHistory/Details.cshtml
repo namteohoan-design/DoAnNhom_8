@@ -1,0 +1,138 @@
+@model IEnumerable<DoAnNhom_8.Models.OrderDetails>
+@using DoAnNhom_8.Models
+@{
+    ViewData["Title"] = "Chi Tiết Đơn Hàng";
+    var order = ViewBag.Order as DoAnNhom_8.Models.OrderModel;
+    var firstDetail = Model.FirstOrDefault();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Chi Tiết Đơn Hàng</h2>
+        <a href="/lich-su-don-hang" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Quay lại</a>
+    </div>
+    
+    @if (order != null)
+    {
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fa fa-info-circle"></i> Thông Tin Đơn Hàng</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Mã đơn hàng:</strong> @order.Ordercode</p>
+                        <p><strong>Ngày đặt:</strong> @order.CreatedDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        <hr/>
+                        <h6 class="text-primary mt-3"><i class="fa fa-truck"></i> Thông Tin Giao Hàng</h6>
+                        <p class="mb-1"><strong>Người nhận:</strong> @(firstDetail?.FullName ?? order.UserName)</p>
+                        <p class="mb-1"><strong>Số điện thoại:</strong> @(firstDetail?.PhoneNumber ?? "N/A")</p>
+                        <p class="mb-1"><strong>Địa chỉ:</strong> @(firstDetail?.Address ?? "N/A")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Trạng thái đơn hàng:</strong> 
+                            @if (order.Status == SD.Status_Cancelled)
+                            {
+                                <span class="badge bg-danger fs-6">Đã Hủy</span>
+                            }
+                            else if (order.Status == SD.Status_PendingConfirmation)
+                            {
+                                <span class="badge bg-warning text-dark fs-6">Chờ Xác Nhận</span>
+                            }
+                            else if (order.Status == SD.Status_Processing)
+                            {
+                                <span class="badge bg-primary fs-6">Đang Xử Lý</span>
+                            }
+                            else if (order.Status == SD.Status_Shipped)
+                            {
+                                <span class="badge bg-secondary fs-6">Đang Giao Hàng</span>
+                            }
+                            else if (order.Status == SD.Status_Delivered)
+                            {
+                                <span class="badge bg-success fs-6">Đã Giao Thành Công</span>
+                            }
+                        </p>
+                        <p><strong>Trạng thái thanh toán:</strong> 
+                            @if (order.PaymentStatus == SD.PaymentStatus_Paid)
+                            {
+                                <span class="badge bg-success fs-6"><i class="fa fa-check-circle"></i> Đã Thanh Toán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger fs-6"><i class="fa fa-clock"></i> Đang chờ xác nhận thanh toán</span>
+                            }
+                        </p>
+                        
+                        @if (order.Status == SD.Status_PendingConfirmation)
+                        {
+                            <form asp-controller="OrderHistory" asp-action="CancelOrder" method="post" class="mt-2" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');">
+                                <input type="hidden" name="orderCode" value="@order.Ordercode" />
+                                <button type="submit" class="btn btn-danger"><i class="fa fa-times"></i> Hủy Đơn Hàng</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fa fa-box"></i> Danh Sách Sản Phẩm</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Sản Phẩm</th>
+                                <th class="text-center">Số Lượng</th>
+                                <th class="text-center">Đơn Giá</th>
+                                <th class="text-end">Thành Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="align-middle">
+                                    <td>
+                                        @if (item.Product != null)
+                                        {
+                                            <div class="d-flex align-items-center p-2">
+                                                <img src="/media/products/@item.Product.Image" alt="@item.Product.Name" class="rounded" style="width: 60px; height: 60px; object-fit: cover; margin-right: 15px;">
+                                                <div>
+                                                    <strong class="text-dark">@item.Product.Name</strong>
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted fst-italic">Sản phẩm không còn tồn tại</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">@item.Quantity</td>
+                                    <td class="text-center">@item.Price.ToString("N0") đ</td>
+                                    <td class="text-end fw-bold text-danger">@((item.Price * item.Quantity).ToString("N0")) đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold pt-3 pb-3">Tổng cộng:</td>
+                                <td class="text-end fw-bold text-danger fs-5 pt-3 pb-3">@Model.Sum(x => x.Price * x.Quantity).ToString("N0") đ</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="p-4 text-center text-muted">
+                    <p>Không có sản phẩm trong đơn hàng này.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

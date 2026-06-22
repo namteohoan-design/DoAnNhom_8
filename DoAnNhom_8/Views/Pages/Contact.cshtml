@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Liên Hệ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="height: 100px;"></div>
+<section class="container my-5">
+    <h1 class="display-4 text-center mb-5">Liên Hệ Với Chúng Tôi</h1>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Thông Tin Liên Hệ</h3>
+                    <div class="mb-3">
+                        <h5><i class="bi bi-geo-alt"></i> Địa Chỉ</h5>
+                        <p>123 Đường ABC, Quận XYZ, TP. Hồ Chí Minh</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="bi bi-telephone"></i> Điện Thoại</h5>
+                        <p>Hotline: 1900 1234</p>
+                        <p>Điện thoại: (028) 1234 5678</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="bi bi-envelope"></i> Email</h5>
+                        <p>Email: info@sportzone.vn</p>
+                        <p>Hỗ trợ: support@sportzone.vn</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="bi bi-clock"></i> Giờ Làm Việc</h5>
+                        <p>Thứ 2 - Thứ 6: 8:00 - 20:00</p>
+                        <p>Thứ 7 - Chủ Nhật: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Gửi Tin Nhắn</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Họ và Tên</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Số Điện Thoại</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Tin Nhắn</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Gửi Tin Nhắn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

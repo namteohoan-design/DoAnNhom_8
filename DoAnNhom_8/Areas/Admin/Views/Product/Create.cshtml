@@ -1,0 +1,101 @@
+@model ProductModel
+
+@{
+    ViewData["title"] = "Thêm Sản Phẩm";
+}
+
+<h4 class="mb-3">Thêm Sản Phẩm</h4>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label> Name</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label> Price</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label> Description</label>
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label> Category</label>
+                    <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
+                        <option>--Choose a Category</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Brand</label>
+                    <select asp-for="BrandId" class="form-control" asp-items="ViewBag.Brands">
+                        <option>--Choose a Brand</option>
+                    </select>
+                    <span asp-validation-for="BrandId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Status</label>
+                    <select asp-for="StockStatus" class="form-control" asp-items="ViewBag.StockStatuses"></select>
+                    <span asp-validation-for="StockStatus" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Phân loại thẻ sản phẩm</label><br />
+                    <input type="checkbox" asp-for="IsFeatured" /> <label>Sản phẩm nổi bật</label><br />
+                    <input type="checkbox" asp-for="IsNew" /> <label>Hàng mới về</label><br />
+                    <input type="checkbox" asp-for="IsClearance" /> <label>Sản phẩm thanh lý</label>
+                    <span asp-validation-for="IsFeatured" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Image 1 (Ảnh chính)</label>
+                    <input asp-for="ImageUpload" class="form-control" />
+                    <span asp-validation-for="ImageUpload" class="text-danger"></span>
+                    <img id="imgpreview" class="pt-2" />
+                </div>
+
+                <div class="form-group">
+                    <label>Ảnh phụ (Có thể chọn tối đa 2 ảnh)</label>
+                    <input asp-for="AuxiliaryImages" class="form-control" multiple accept="image/*" />
+                    <span asp-validation-for="AuxiliaryImages" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Video URL (YouTube)</label>
+                    <input asp-for="VideoUrl" class="form-control" placeholder="Ví dụ: https://www.youtube.com/watch?v=..." />
+                    <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3 mb-3 w-100">Đồng ý</button>
+            </form>
+            <a asp-action="Index">Back To Product</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+    <script>
+        $("#ImageUpload").change(function () {
+            readURL(this);
+        })
+    </script>
+    <script>
+        CKEDITOR.replace('Description')
+    </script>
+}

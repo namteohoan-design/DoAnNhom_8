@@ -1,0 +1,51 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+@if (SignInManager.IsSignedIn(User))
+{
+    @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+    {
+        var adminController = User.IsInRole("Admin") ? "Product" : "Order";
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Admin" asp-controller="@adminController" asp-action="Index" title="Admin Panel">
+                <i class="fa fa-cog" style="color: black;"></i> Quản Trị
+            </a>
+        </li>
+    }
+    <li class="nav-item">
+            <a class="nav-link text-white" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+                <svg class="user" style="fill: black;">
+                    <use xlink:href="#user"></use>
+                </svg>
+            </a>
+    </li>
+    <li class="nav-item">
+        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button  type="submit" class="nav-link btn btn-link text-dark">Đăng Xuất
+                    
+            </button>
+        </form>
+    </li>
+   
+}
+else
+{
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+                <svg class="user" style="fill: black;">
+                    <use xlink:href="#user"></use>
+                </svg>
+            </a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Login">
+                <button type="submit" class="nav-link btn btn-link text-dark">
+                    Đăng Nhập
+
+                </button>
+            </form>
+        </li>
+}
+</ul>

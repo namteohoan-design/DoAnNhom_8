@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Thanh toán MoMo";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+                <div class="card-header text-white text-center py-3" style="background-color: #a50064;">
+                    <h4 class="mb-0 fw-bold"><i class="fa fa-qrcode me-2"></i>Thanh Toán Qua MoMo</h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <div class="alert alert-info mb-4" style="background-color: #f8f9fa; border-left: 4px solid #a50064;">
+                        <p class="mb-0" style="font-size: 14px; text-align: left;">
+                            Quét mã QR bằng ứng dụng <strong>MoMo</strong> hoặc chuyển khoản theo thông tin bên dưới. Vui lòng ghi chính xác nội dung chuyển khoản để hệ thống ghi nhận.
+                        </p>
+                    </div>
+
+                    <div class="qr-container mb-4 p-3" style="border: 1px dashed #ccc; border-radius: 8px; background-color: #fff;">
+                        <!-- Sử dụng QR Code động từ qrserver chứa DeepLink của MoMo -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=2%7C99%7C0985517786%7C%7C%7C0%7C0%7C@(ViewBag.TotalAmount)%7C@(ViewBag.OrderCode)%7Ctransfer_myqr" alt="Mã QR MoMo" class="img-fluid rounded" style="max-width: 250px; border: 1px solid #eee;" />
+                    </div>
+
+                    <ul class="list-group list-group-flush text-start mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Ngân hàng:</span>
+                            <strong class="text-dark">Ví điện tử MoMo</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Tên tài khoản:</span>
+                            <strong class="text-dark text-uppercase">NGUYỄN KIM TRUNG NGUYÊN</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Số điện thoại (STK):</span>
+                            <strong class="text-dark fs-5 text-primary">0985517786</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Số tiền:</span>
+                            <strong class="text-danger fs-4 fw-bold">@(((decimal)ViewBag.TotalAmount).ToString("N0")) VNĐ</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Nội dung chuyển khoản:</span>
+                            <strong class="text-dark bg-light px-2 py-1 border rounded">@ViewBag.OrderCode</strong>
+                        </li>
+                    </ul>
+
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("ConfirmPaymentClient", "Cart", new { orderCode = ViewBag.OrderCode })" class="btn btn-lg text-white fw-bold" style="background-color: #a50064;">
+                            <i class="fa fa-check-circle me-2"></i>Tôi đã thanh toán xong
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary mt-2">
+                            Quay về trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Hồ Sơ Của Bạn";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<style>
+    .profile-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .form-input-group {
+        margin-bottom: 20px;
+    }
+
+    .form-input-group label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 14px;
+        display: block;
+    }
+
+    .form-control-premium {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        font-size: 15px;
+        color: #111827;
+        transition: all 0.2s;
+    }
+
+    .form-control-premium:focus {
+        border-color: #3b82f6;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        outline: none;
+    }
+
+    .form-control-premium:disabled {
+        background-color: #f3f4f6;
+        color: #6b7280;
+        cursor: not-allowed;
+    }
+
+    .btn-premium-primary {
+        background-color: #111827;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-premium-primary:hover {
+        background-color: #374151;
+    }
+
+    .btn-premium-primary:active {
+        transform: scale(0.98);
+    }
+</style>
+
+<h3 class="profile-title"><i class="fa-solid fa-address-card me-2 text-primary"></i> @ViewData["Title"]</h3>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row">
+    <div class="col-md-8">
+        <form id="profile-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" style="font-size: 14px;"></div>
+            
+            <div class="form-input-group">
+                <label asp-for="Username">Tên đăng nhập</label>
+                <input asp-for="Username" class="form-control-premium" disabled />
+            </div>
+            
+            <div class="form-input-group">
+                <label asp-for="Input.Fullname">Họ và tên</label>
+                <input asp-for="Input.Fullname" class="form-control-premium" placeholder="Nhập họ và tên đầy đủ" />
+                <span asp-validation-for="Input.Fullname" class="text-danger" style="font-size: 13px;"></span>
+            </div>
+            
+            <div class="form-input-group">
+                <label asp-for="Input.PhoneNumber">Số điện thoại</label>
+                <input asp-for="Input.PhoneNumber" class="form-control-premium" placeholder="VD: 0912345678" />
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger" style="font-size: 13px;"></span>
+            </div>
+
+            <div class="mt-4">
+                <button id="update-profile-button" type="submit" class="btn btn-premium-primary">
+                    <i class="fa fa-save me-2"></i> Lưu Thay Đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

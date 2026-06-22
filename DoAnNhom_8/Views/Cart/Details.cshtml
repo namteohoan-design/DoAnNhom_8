@@ -1,0 +1,146 @@
+@model DoAnNhom_8.Models.ProductModel
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div style="height: 100px;"></div>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-12">
+                    <div id="lotus" class="picture" style="display: block;">
+                        <img class="img-fluid" src="~/media/products/@Model.Image" alt="@Model.Name">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h4>@Model.Name</h4>
+            <div>
+                <!-- Rating stars -->
+            </div>
+            <p>
+                <span>Tình trạng: </span>
+                <span class="text-success">@if (!Model.IsDeleted)
+                    {
+                        <text>Còn hàng</text>
+                    }
+                    else
+                    {
+                        <text>Hết hàng</text>
+                    }</span>
+            </p>
+            <ul class="text-muted">
+                <li><span>Thương hiệu: </span>@Model.Brand.Description</li>
+                <li><span>Dòng sản phẩm: </span>@Model.Category.Description</li>
+                <!-- Add more details as needed -->
+            </ul>
+            <div>
+                <span class="text-danger " style="font-size: 30px;">@Model.Price.ToString("N0") VND</span>
+                <!-- If there's a discounted price -->
+                <span class="pl-3" style="font-size: 18px; text-decoration: line-through;">1.330.000₫</span>
+            </div>
+            <button asp-action="Add" asp-controller="Cart" asp-route-Id="@Model.Id" type="button" class="btn btn-dark my-3 hvr-sweep-to-right waves-effect waves-light">Thêm vào giỏ hàng</button>
+            <div>
+                <div>Chia sẻ:</div>
+                <div>
+                    <div class="sharebuttons btn-group btn-group-justified">
+                        <!-- Add social media share buttons -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.Description) || !string.IsNullOrEmpty(Model.Size))
+    {
+        <div class="row pt-md-5 mt-4">
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="col-md-6 pt-3">
+                    <h4 class="text-uppercase mb-3" style="color: #2c3e50; font-weight: 700;">
+                        <i class="fa fa-star text-warning"></i> Mô tả sản phẩm
+                    </h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; line-height: 1.8;">
+                        @Html.Raw(Model.Description.Replace("\n", "<br/>"))
+                    </div>
+                </div>
+            }
+            <div class="@(!string.IsNullOrEmpty(Model.Description) ? "col-md-6" : "col-md-12")">
+                <h4 class="text-uppercase mb-3" style="color: #2c3e50; font-weight: 700;">
+                    <i class="fa fa-info-circle text-primary"></i> Thông số kỹ thuật
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered" style="background: white;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 40%; font-weight: 600; background: #f8f9fa;">
+                                    <i class="fa fa-tv text-primary"></i> Tên sản phẩm:
+                                </td>
+                                <td>@Model.Name</td>
+                            </tr>
+                            @if (Model.Brand != null)
+                            {
+                                <tr>
+                                    <td style="font-weight: 600; background: #f8f9fa;">
+                                        <i class="fa fa-tag text-primary"></i> Thương hiệu:
+                                    </td>
+                                    <td>@Model.Brand.Name</td>
+                                </tr>
+                            }
+                            @if (Model.Category != null)
+                            {
+                                <tr>
+                                    <td style="font-weight: 600; background: #f8f9fa;">
+                                        <i class="fa fa-list text-primary"></i> Danh mục:
+                                    </td>
+                                    <td>@Model.Category.Name</td>
+                                </tr>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Size))
+                            {
+                                <tr>
+                                    <td style="font-weight: 600; background: #f8f9fa;">
+                                        <i class="fa fa-arrows-alt text-primary"></i> Kích thước màn hình:
+                                    </td>
+                                    <td>@Model.Size</td>
+                                </tr>
+                            }
+                            <tr>
+                                <td style="font-weight: 600; background: #f8f9fa;">
+                                    <i class="fa fa-box text-primary"></i> Số lượng tồn kho:
+                                </td>
+                                <td>
+                                    <span class="badge @(Model.Quantity > 0 ? "badge-success" : "badge-danger")">
+                                        @Model.Quantity sản phẩm
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; background: #f8f9fa;">
+                                    <i class="fa fa-money text-primary"></i> Giá bán:
+                                </td>
+                                <td>
+                                    <strong style="color: #e74c3c; font-size: 18px;">@Model.Price.ToString("N0") đ</strong>
+                                    @if (Model.OldPrice > 0)
+                                    {
+                                        <span style="text-decoration: line-through; color: #999; margin-left: 10px;">
+                                            @Model.OldPrice.ToString("N0") đ
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
+<partial name="_FooterBottomPartial" />

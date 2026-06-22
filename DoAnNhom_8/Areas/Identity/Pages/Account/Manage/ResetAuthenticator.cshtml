@@ -1,0 +1,26 @@
+@page
+@model ResetAuthenticatorModel
+@{
+    ViewData["Title"] = "Đặt lại khóa ứng dụng xác thực (2FA)";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3 class="mb-4" style="color: #2c3e50; font-weight: 700;">@ViewData["Title"]</h3>
+<div class="card shadow-sm border-0 rounded-3 p-4 bg-white">
+    <div class="alert alert-warning" role="alert" style="border-radius: 8px;">
+        <p class="mb-2">
+            <i class="fa fa-exclamation-triangle"></i>
+            <strong>Nếu bạn đặt lại khóa ứng dụng xác thực, ứng dụng trên điện thoại của bạn sẽ không hoạt động cho đến khi bạn cấu hình lại.</strong>
+        </p>
+        <p class="mb-0">
+            Quá trình này sẽ tạm thời tắt xác thực hai yếu tố (2FA) cho đến khi bạn xác minh lại ứng dụng xác thực của mình.
+            Nếu bạn không hoàn thành việc cấu hình lại ứng dụng, bạn có thể bị mất quyền truy cập vào tài khoản của mình.
+        </p>
+    </div>
+    <div class="mt-3">
+        <form id="reset-authenticator-form" method="post">
+            <button id="reset-authenticator-button" class="btn btn-danger btn-lg border-0" type="submit" style="border-radius: 8px; font-weight: 600;">Xác nhận đặt lại khóa</button>
+        </form>
+    </div>
+</div>

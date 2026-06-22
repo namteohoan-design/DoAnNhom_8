@@ -1,0 +1,39 @@
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show notification-toast d-flex align-items-center" role="alert" style="position: fixed; top: 90px; right: 20px; z-index: 9999; min-width: 320px; max-width: 450px; border-radius: 12px; border: none; border-left: 5px solid #2ecc71; box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 16px 24px; background-color: #ffffff; color: #2c3e50;">
+        <div style="font-size: 22px; color: #2ecc71; margin-right: 15px; display: flex; align-items: center;">
+            <i class="fa fa-check-circle"></i>
+        </div>
+        <div style="flex-grow: 1; font-weight: 500; font-size: 15px; padding-right: 10px;">
+            @TempData["success"]
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 12px;"></button>
+    </div>
+}
+
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show notification-toast d-flex align-items-center" role="alert" style="position: fixed; top: 90px; right: 20px; z-index: 9999; min-width: 320px; max-width: 450px; border-radius: 12px; border: none; border-left: 5px solid #e74c3c; box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 16px 24px; background-color: #ffffff; color: #2c3e50;">
+        <div style="font-size: 22px; color: #e74c3c; margin-right: 15px; display: flex; align-items: center;">
+            <i class="fa fa-times-circle"></i>
+        </div>
+        <div style="flex-grow: 1; font-weight: 500; font-size: 15px; padding-right: 10px;">
+            @TempData["error"]
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 12px;"></button>
+    </div>
+}
+
+<script>
+    setTimeout(function() {
+        var alerts = document.querySelectorAll('.notification-toast');
+        alerts.forEach(function(alert) {
+            alert.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            alert.style.opacity = "0";
+            alert.style.transform = "translateY(-20px)";
+            setTimeout(function() {
+                alert.remove();
+            }, 600);
+        });
+    }, 4000);
+</script>

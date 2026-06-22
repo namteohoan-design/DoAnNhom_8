@@ -1,0 +1,109 @@
+@model DoAnNhom_8.Models.PostModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .blog-detail-header {
+        background: linear-gradient(135deg, #da251d 0%, #ff6b00 100%);
+        color: white;
+        padding: 60px 0 40px;
+        margin-bottom: 40px;
+    }
+    .blog-detail-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+    .blog-detail-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 15px;
+        opacity: 0.9;
+    }
+    .blog-detail-content {
+        line-height: 1.8;
+        font-size: 16px;
+        color: #2c3e50;
+    }
+    .blog-detail-content p {
+        margin-bottom: 20px;
+    }
+    .blog-detail-img {
+        max-height: 500px;
+        object-fit: cover;
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    .btn-back-blog {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+    .btn-back-blog:hover {
+        background: white;
+        color: #da251d;
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+</style>
+
+<div class="blog-detail-header">
+    <div class="container">
+        <div class="mb-3">
+            <a asp-action="Blog" class="btn-back-blog"><i class="fa fa-arrow-left"></i> Quay lại Blog</a>
+        </div>
+        <h1>@Model.Title</h1>
+        <div class="blog-detail-meta">
+            <span><i class="fa fa-calendar"></i> @Model.CreatedAt.ToString("dd/MM/yyyy")</span>
+            <span><i class="fa fa-user"></i> Ban quản trị</span>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Ảnh đại diện bài viết -->
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <img src="~/media/posts/@Model.Image" alt="@Model.Title" class="blog-detail-img img-fluid">
+            }
+            
+            <!-- Nội dung bài viết -->
+            <div class="blog-detail-content mb-5">
+                @Html.Raw(Model.Content)
+            </div>
+
+            <!-- Call to action -->
+            <div class="cta-section mt-5 p-5 text-center" style="background: linear-gradient(135deg, #fffcfc, #fff0f0); border-radius: 16px; border: 2px dashed #da251d; box-shadow: 0 10px 30px rgba(218, 37, 29, 0.1);">
+                <h3 style="color: #da251d; font-weight: 800; margin-bottom: 15px; font-size: 28px;">Đừng Bỏ Lỡ Cơ Hội Sở Hữu Những Sản Phẩm Chất Lượng Nhất!</h3>
+                <p style="font-size: 17px; color: #555; margin-bottom: 25px; line-height: 1.6;">Nâng tầm đam mê bóng đá của bạn với các bộ sưu tập giày, áo đấu và phụ kiện chính hãng tại cửa hàng của chúng tôi. Các mẫu mã mới nhất với giá cực kỳ ưu đãi đang chờ đón bạn!</p>
+                <a asp-controller="Shop" asp-action="Index" class="btn btn-lg cta-btn" style="background: linear-gradient(135deg, #da251d 0%, #ff6b00 100%); color: white; font-weight: bold; padding: 15px 40px; border-radius: 30px; text-transform: uppercase; letter-spacing: 1px; font-size: 18px; box-shadow: 0 4px 15px rgba(218, 37, 29, 0.4); border: none; text-decoration: none;">
+                    <i class="fa fa-shopping-cart mr-2"></i> MUA HÀNG NGAY
+                </a>
+            </div>
+            
+            <style>
+                .cta-btn {
+                    transition: all 0.3s ease;
+                }
+                .cta-btn:hover {
+                    transform: translateY(-3px) scale(1.02);
+                    box-shadow: 0 6px 20px rgba(218, 37, 29, 0.6) !important;
+                    color: white !important;
+                }
+            </style>
+        </div>
+    </div>
+</div>
